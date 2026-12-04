@@ -7,6 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `npm run dev` — dev server with Turbopack (http://localhost:3000)
 - `npm run build` — production build (Turbopack)
 - `npm run start` — serve the production build
+- `npm run design:board` — compile the design system reference page (`design/design-system/board.scss` → `board.css`)
 - `npm run lint` — ESLint (native flat config importing `eslint-config-next/core-web-vitals` + `eslint-config-next/typescript`)
 
 TypeScript is intentionally pinned to `~6.0.x`: `typescript-eslint` (pulled in by `eslint-config-next`) does not support TS 7 yet and ESLint crashes with it. Only bump to 7 once `typescript-eslint`'s peer range allows it.
@@ -15,7 +16,7 @@ There is no test suite. Verify changes with `npm run lint` and `npm run build`.
 
 ## Stack
 
-Next.js 16 App Router, React 19, TypeScript, Tailwind CSS v4 (via `@tailwindcss/postcss`, no tailwind.config), Heroicons, Nodemailer. Deployed on Vercel. Path alias `@/*` → `src/*`. Code comments and UI copy are in French.
+Next.js 16 App Router, React 19, TypeScript, Tailwind CSS v4 (via `@tailwindcss/postcss`, no tailwind.config), Heroicons, Nodemailer. Deployed on Vercel. Path alias `@/*` → `src/*`. UI copy and content data are in French; code comments and commit messages are English only (legacy French comments get translated when a file is rewritten). Commits follow Conventional Commits, with a short body only when it adds information.
 
 Note: `PORTFOLIO_README.md` describes an older Vite version of the project and is outdated; `README.md` is the GitHub profile README, not project docs.
 
@@ -34,6 +35,17 @@ Note: `PORTFOLIO_README.md` describes an older Vite version of the project and i
 - **Email templates**: [src/lib/email-template-engine.ts](src/lib/email-template-engine.ts) renders `{{variable}}` templates. For serverless compatibility it imports the `.js` versions in `src/templates/emails/` (each exports the HTML as a string), not the `.html` files — the `.html` files are editing sources, so keep each `.html`/`.js` pair in sync. New templates must be added to the `importTemplate` switch. See `src/templates/emails/README.md`.
 - **Dev-only pages**: [next.config.ts](next.config.ts) adds `*.dev.tsx`/`*.dev.ts` to `pageExtensions` only when `NODE_ENV=development`, so `test-contact/page.dev.tsx` and `api/test-email/route.dev.ts` exist in dev and are excluded from production builds.
 - Remote images must be whitelisted in `images.remotePatterns` in `next.config.ts`.
+
+## Design system (redesign in progress)
+
+The site is being redesigned on top of the IBM Carbon Design System (v11). The app still uses Tailwind until the redesign is implemented; new UI code must use the design system below, never Tailwind or ad-hoc values.
+
+- **Source of truth**: [src/styles/tokens/](src/styles/tokens/) (palette, themes, spacing, layout, motion, typography). Values are copied from the official `@carbon/*` packages; do not change them unless Carbon changes. Base Carbon components are Sass mixins in [src/styles/components/](src/styles/components/); [src/styles/_design-system.scss](src/styles/_design-system.scss) emits every token as a `--cds-*` CSS custom property plus the base styles (include it once, at the root).
+- **Rules**: no raw colors, sizes, spacing or durations in components. Use `token()`, `spacing()`, `type-style()`, `font-family()`, `duration()`, `motion()` and the breakpoint mixins. Only the colors in `$palette` are allowed, and components go through semantic theme tokens, not the palette. Plex Serif for the name and chapter headings, Plex Sans for everything else, Plex Mono only for code. One accent color (blue-60), no gradients, glows or decorative shadows. Every animation must have a reduced-motion fallback.
+- **Themes**: g10 is the default; g100 (dark) is applied with `data-theme="g100"` on `<html>`.
+- **Approved design**: [design/mockups/final.html](design/mockups/final.html) (story-style single page: full-height hero photo, Parcours timeline, Méthode pipeline, projects index with cursor preview). Other files in `design/mockups/` are earlier explorations.
+- **Living reference**: [design/design-system/index.html](design/design-system/index.html) is generated from the Sass (rebuild with `npm run design:board`) and reads its tokens from the compiled CSS. Serve the repo over HTTP to view it; Playwright blocks `file://`.
+- Code must stay DRY and follow SOLID: one responsibility per component or partial, variants extend a base mixin, and data stays in the data files.
 
 ## Environment
 
