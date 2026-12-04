@@ -33,8 +33,8 @@ Note: `PORTFOLIO_README.md` describes an older Vite version of the project and i
 - **API routes** (`src/app/api/`):
   - `contact` — validates input with the rules in [src/lib/contact.ts](src/lib/contact.ts) (shared with the form) and sends mail via Nodemailer/Gmail (`GMAIL_USER`, `GMAIL_APP_PASSWORD`).
   - `github-stats` — aggregates GitHub user/repo stats (optional `GITHUB_TOKEN` for rate limits).
-- **Email templates**: [src/lib/email-template-engine.ts](src/lib/email-template-engine.ts) renders `{{variable}}` templates. For serverless compatibility it imports the `.js` versions in `src/templates/emails/` (each exports the HTML as a string), not the `.html` files — the `.html` files are editing sources, so keep each `.html`/`.js` pair in sync. New templates must be added to the `importTemplate` switch. See `src/templates/emails/README.md`.
-- **Dev-only pages**: [next.config.ts](next.config.ts) adds `*.dev.tsx`/`*.dev.ts` to `pageExtensions` only when `NODE_ENV=development`, so `test-contact/page.dev.tsx` and `api/test-email/route.dev.ts` exist in dev and are excluded from production builds.
+- **Emails**: `/api/contact` sends a notification to `GMAIL_USER` and a confirmation to the sender, built in [src/lib/email/contactEmails.ts](src/lib/email/contactEmails.ts) from one layout and inline-styled blocks (`src/lib/email/`). Email clients cannot read CSS custom properties, so `email/palette.ts` resolves the Carbon tokens to hex once; keep it in sync with `src/styles/tokens`. Blocks escape every text value. The confirmation must never repeat what the sender wrote (otherwise the form can send arbitrary text to any address). A hidden honeypot field (`HONEYPOT_FIELD`) silently drops bots. Approved mockups: `design/mockups/emails/`. Dev preview: `/api/test-email?email=notification|confirmation&format=text`.
+- **Dev-only pages**: [next.config.ts](next.config.ts) adds `*.dev.tsx`/`*.dev.ts` to `pageExtensions` only when `NODE_ENV=development`, so `api/test-email/route.dev.ts` exists in dev and are excluded from production builds.
 - Remote images must be whitelisted in `images.remotePatterns` in `next.config.ts`.
 
 ## Design system

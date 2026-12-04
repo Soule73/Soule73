@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="supported-color-schemes" content="light dark">
+<title>Nouveau message : Proposition de mission React</title>
+<!-- Plex loads in Apple Mail and iOS; Gmail and Outlook use the fallbacks. -->
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;600&family=IBM+Plex+Serif:wght@300&display=swap" rel="stylesheet">
+<style>
+  /* Carbon g10 inlined: email clients do not support custom properties. */
+  body { margin: 0; padding: 0; background: #f4f4f4; }
+  a { color: #0f62fe; }
+  .message { white-space: pre-wrap; }
+  @media (max-width: 600px) {
+    .card { padding: 24px 16px !important; }
+    .title { font-size: 28px !important; line-height: 36px !important; }
+    .meta td { display: block !important; width: auto !important; }
+    .meta .label { padding-bottom: 0 !important; border-bottom: 0 !important; }
+    .meta .value { padding-top: 4px !important; border-top: 0 !important; }
+  }
+  /* Carbon g100 where the client supports it (Apple Mail, iOS, Outlook.com). */
+  @media (prefers-color-scheme: dark) {
+    body, .page { background: #161616 !important; }
+    .card { background: #262626 !important; }
+    .text { color: #f4f4f4 !important; }
+    .muted { color: #c6c6c6 !important; }
+    .helper { color: #a8a8a8 !important; }
+    .rule { border-color: #393939 !important; }
+    .quote { background: #161616 !important; }
+    a.link { color: #78a9ff !important; }
+  }
+</style>
+</head>
+<body>
+<!-- Inbox preview text -->
+<div style="display:none;max-height:0;overflow:hidden;">Camille Martin vous écrit : Proposition de mission React</div>
+
+<table role="presentation" class="page" width="100%" cellpadding="0" cellspacing="0" style="background:#f4f4f4;">
+  <tr><td align="center" style="padding:32px 16px;">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:600px;">
+
+      <!-- Brand line: the name, as in the site header -->
+      <tr><td class="text" style="padding:0 0 16px;font-family:'IBM Plex Serif',Georgia,serif;font-size:16px;line-height:24px;color:#161616;">
+        Soulé Soumaré
+      </td></tr>
+
+      <tr><td class="card" style="background:#ffffff;padding:40px 32px;">
+        <p class="helper" style="margin:0 0 8px;font-family:'IBM Plex Sans',Helvetica,Arial,sans-serif;font-size:12px;line-height:16px;letter-spacing:0.32px;color:#6f6f6f;">
+          Formulaire de contact du portfolio
+        </p>
+        <h1 class="title text" style="margin:0 0 32px;font-family:'IBM Plex Serif',Georgia,serif;font-weight:300;font-size:32px;line-height:40px;color:#161616;">
+          Proposition de mission React
+        </h1>
+
+        <!-- Sender details: label / value rows, like the CV -->
+        <table role="presentation" class="meta" width="100%" cellpadding="0" cellspacing="0" style="font-family:'IBM Plex Sans',Helvetica,Arial,sans-serif;font-size:14px;line-height:20px;letter-spacing:0.16px;">
+          <tr>
+            <td class="label muted rule" width="120" style="padding:12px 0;border-top:1px solid #e0e0e0;color:#525252;vertical-align:top;">De</td>
+            <td class="value text rule" style="padding:12px 0;border-top:1px solid #e0e0e0;color:#161616;">Camille Martin</td>
+          </tr>
+          <tr>
+            <td class="label muted rule" width="120" style="padding:12px 0;border-top:1px solid #e0e0e0;color:#525252;vertical-align:top;">E-mail</td>
+            <td class="value rule" style="padding:12px 0;border-top:1px solid #e0e0e0;"><a class="link" href="mailto:camille.martin@example.com" style="color:#0f62fe;text-decoration:none;">camille.martin@example.com</a></td>
+          </tr>
+          <tr>
+            <td class="label muted rule" width="120" style="padding:12px 0;border-top:1px solid #e0e0e0;border-bottom:1px solid #e0e0e0;color:#525252;vertical-align:top;">Reçu le</td>
+            <td class="value text rule" style="padding:12px 0;border-top:1px solid #e0e0e0;border-bottom:1px solid #e0e0e0;color:#161616;">jeudi 4 décembre 2026 à 23:12</td>
+          </tr>
+        </table>
+
+        <!-- The message, set off like the pipeline detail panel -->
+        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:32px 0;">
+          <tr><td class="quote" style="background:#f4f4f4;border-left:3px solid #0f62fe;padding:24px;">
+            <p class="message text" style="margin:0;font-family:'IBM Plex Sans',Helvetica,Arial,sans-serif;font-size:16px;line-height:24px;color:#161616;">Bonjour Soulé,
+
+Je travaille pour une fintech parisienne et nous cherchons un développeur React/TypeScript pour renforcer la couverture de tests de notre application. Votre parcours chez Opensee correspond exactement à ce besoin.
+
+Seriez-vous disponible pour un échange la semaine prochaine ?
+
+Camille</p>
+          </td></tr>
+        </table>
+
+        <!-- One primary action: Carbon primary button, square corners -->
+        <table role="presentation" cellpadding="0" cellspacing="0">
+          <tr><td style="background:#0f62fe;">
+            <a href="mailto:camille.martin@example.com?subject=Re%3A%20Proposition%20de%20mission%20React" style="display:inline-block;padding:15px 64px 15px 16px;font-family:'IBM Plex Sans',Helvetica,Arial,sans-serif;font-size:14px;line-height:18px;letter-spacing:0.16px;color:#ffffff;text-decoration:none;">Répondre à Camille</a>
+          </td></tr>
+        </table>
+      </td></tr>
+
+      <tr><td class="helper" style="padding:16px 0 0;font-family:'IBM Plex Sans',Helvetica,Arial,sans-serif;font-size:12px;line-height:16px;letter-spacing:0.32px;color:#6f6f6f;">
+        Envoyé depuis le formulaire de soulesoumare.dev. Répondre à cet e-mail écrit directement à Camille.
+      </td></tr>
+    </table>
+  </td></tr>
+</table>
+</body>
+</html>

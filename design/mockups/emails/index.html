@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquettes e-mails</title>
+<link rel="stylesheet" href="../carbon-tokens.css">
+<style>
+  body { padding: var(--spacing-09) var(--spacing-07); }
+  h1 { margin: 0 0 var(--spacing-03); font-family: var(--font-serif); font-weight: 300; }
+  h2 { margin: var(--spacing-10) 0 var(--spacing-03); font-family: var(--font-serif); font-weight: 300; }
+  p { margin: 0 0 var(--spacing-06); color: var(--text-secondary); max-width: 72ch; }
+  .row { display: flex; gap: var(--spacing-07); align-items: flex-start; flex-wrap: wrap; }
+  figure { margin: 0; }
+  figcaption { margin-bottom: var(--spacing-03); color: var(--text-helper); font-size: 12px; letter-spacing: 0.32px; }
+  iframe { display: block; border: 1px solid var(--border-subtle); background: #fff; }
+  .desktop { width: 680px; height: 900px; }
+  .mobile { width: 375px; height: 900px; }
+  /* The dark previews tell the email it is shown in a dark client. */
+  iframe { color-scheme: light; }
+  iframe.dark { color-scheme: dark; }
+</style>
+</head>
+<body class="theme-g10">
+  <h1>E-mails du formulaire de contact</h1>
+  <p>Aperçus à 680px (client desktop) et 375px (mobile), en clair puis en sombre. Le sombre ne s'applique que dans les clients qui le gèrent (Apple Mail, iOS, Outlook.com) ; Gmail affiche la version claire ou l'inverse lui-même.</p>
+
+  <h2>1. Notification (vers moi)</h2>
+  <p>Remplace le modèle actuel. Le sujet devient le titre ; un seul bouton pour répondre.</p>
+  <div class="row">
+    <figure><figcaption>Desktop, clair</figcaption><iframe class="desktop" src="notification.html"></iframe></figure>
+    <figure><figcaption>Mobile, clair</figcaption><iframe class="mobile" src="notification.html"></iframe></figure>
+    <figure><figcaption>Mobile, sombre</figcaption><iframe class="mobile dark" src="notification.html"></iframe></figure>
+  </div>
+
+  <h2>2. Accusé de réception (vers l'expéditeur) — nouveau</h2>
+  <p>Confirme l'envoi et donne un délai de réponse. Ne reprend jamais le message envoyé, pour que le formulaire ne puisse pas servir à envoyer un texte arbitraire à une autre adresse.</p>
+  <div class="row">
+    <figure><figcaption>Desktop, clair</figcaption><iframe class="desktop" src="confirmation.html"></iframe></figure>
+    <figure><figcaption>Mobile, clair</figcaption><iframe class="mobile" src="confirmation.html"></iframe></figure>
+    <figure><figcaption>Mobile, sombre</figcaption><iframe class="mobile dark" src="confirmation.html"></iframe></figure>
+  </div>
+</body>
+</html>

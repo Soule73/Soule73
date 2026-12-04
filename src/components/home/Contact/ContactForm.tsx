@@ -2,7 +2,7 @@
 
 import { Send } from '@carbon/icons-react'
 import { useState, type FormEvent } from 'react'
-import { contactFields, validateContact, type ContactErrors } from '@/lib/contact'
+import { contactFields, HONEYPOT_FIELD, validateContact, type ContactErrors } from '@/lib/contact'
 import { cx } from '@/lib/cx'
 import Field from './Field'
 import styles from './ContactForm.module.scss'
@@ -21,7 +21,10 @@ export default function ContactForm({ className }: { className?: string }) {
   const submit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
     const form = event.currentTarget
-    const data = Object.fromEntries(contactFields.map((field) => [field, String(new FormData(form).get(field) ?? '')]))
+    const formData = new FormData(form)
+    const data = Object.fromEntries(
+      [...contactFields, HONEYPOT_FIELD].map((field) => [field, String(formData.get(field) ?? '')]),
+    )
 
     const found = validateContact(data)
     setErrors(found)
@@ -54,6 +57,11 @@ export default function ContactForm({ className }: { className?: string }) {
       <Field name="email" label="E-mail" type="email" autoComplete="email" error={errors.email} />
       <Field name="subject" label="Sujet" error={errors.subject} />
       <Field name="message" label="Message" multiline error={errors.message} />
+      {/* Left empty by people (hidden from view and assistive tech); see HONEYPOT_FIELD. */}
+      <div className={styles.honeypot} aria-hidden="true">
+        <label htmlFor="contact-website">Site web</label>
+        <input id="contact-website" name={HONEYPOT_FIELD} type="text" tabIndex={-1} autoComplete="off" />
+      </div>
       <button className={styles.submit} type="submit" disabled={status === 'sending'}>
         {status === 'sending' ? 'Envoi en cours' : 'Envoyer le message'}
         <Send size={16} aria-hidden="true" />

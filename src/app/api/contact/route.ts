@@ -1,7 +1,8 @@
 import nodemailer from 'nodemailer';
 import { NextRequest, NextResponse } from 'next/server';
-import { renderEmailTemplate } from '@/lib/email-template-engine';
-import { validateContact, type ContactMessage } from '@/lib/contact';
+import { HONEYPOT_FIELD, validateContact, type ContactMessage } from '@/lib/contact';
+import { contactConfirmation, contactNotification } from '@/lib/email/contactEmails';
+import { personal } from '@/lib/personal';
 
 const transporter = nodemailer.createTransport({
     service: 'gmail',
@@ -11,9 +12,14 @@ const transporter = nodemailer.createTransport({
     },
 });
 
+const sent = () => NextResponse.json({ success: true, message: 'Message envoyé avec succès !' });
+
 export async function POST(req: NextRequest) {
     try {
         const body = await req.json();
+
+        // A filled honeypot means a bot: answer as usual, send nothing.
+        if (body[HONEYPOT_FIELD]) return sent();
 
         const fields = validateContact(body);
         if (Object.keys(fields).length > 0) {
@@ -25,33 +31,28 @@ export async function POST(req: NextRequest) {
         }
 
         const { name, email, subject, message } = body as ContactMessage;
-        const html = await renderEmailTemplate('contact-form', { name, email, subject, message });
+        const contact = { name: name.trim(), email: email.trim(), subject: subject.trim(), message: message.trim() };
+        const owner = process.env.GMAIL_USER ?? '';
 
         await transporter.sendMail({
-            from: process.env.GMAIL_USER,
-            to: process.env.GMAIL_USER,
-            replyTo: email,
-            subject: `[Portfolio] ${subject}`,
-            html,
-            text: [
-                'Nouveau message depuis votre portfolio',
-                '',
-                `Nom: ${name}`,
-                `Email: ${email}`,
-                `Sujet: ${subject}`,
-                '',
-                'Message:',
-                message,
-                '',
-                '---',
-                `Vous pouvez répondre directement à cette adresse : ${email}`,
-            ].join('\n'),
+            from: { name: 'Portfolio', address: owner },
+            to: owner,
+            replyTo: { name: contact.name, address: contact.email },
+            ...contactNotification(contact),
         });
 
-        return NextResponse.json({
-            success: true,
-            message: 'Message envoyé avec succès !'
-        });
+        // The confirmation is a courtesy: if it fails, the message still arrived.
+        try {
+            await transporter.sendMail({
+                from: { name: personal.name, address: owner },
+                to: contact.email,
+                ...contactConfirmation(contact),
+            });
+        } catch (error) {
+            console.error('Contact confirmation failed:', error);
+        }
+
+        return sent();
     } catch (error) {
         console.error('Contact email failed:', error);
         return NextResponse.json({
