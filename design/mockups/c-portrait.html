@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette C · Portrait</title>
+<link rel="stylesheet" href="carbon-tokens.css">
+<style>
+  .serif { font-family: var(--font-serif); }
+
+  .shell { position: sticky; top: 0; z-index: 10; background: var(--background); border-bottom: 1px solid var(--border-subtle); }
+  .shell .grid { height: 48px; align-items: center; }
+  .shell__name { grid-column: 1 / 5; color: var(--text-primary); font-family: var(--font-serif); font-size: 16px; }
+  .shell__name:hover { color: var(--text-primary); text-decoration: none; }
+  .shell nav { grid-column: 5 / 17; display: flex; justify-content: flex-end; height: 100%; }
+  .shell nav a { display: flex; align-items: center; height: 100%; padding: 0 var(--spacing-05); color: var(--text-secondary); font-size: 14px; }
+  .shell nav a:hover { background: var(--layer-hover-01); color: var(--text-primary); text-decoration: none; }
+
+  /* Hero: text 9 columns, photo 7 columns */
+  .hero { padding: var(--spacing-11) 0 var(--spacing-12); }
+  .hero .grid { align-items: end; }
+  .hero__text { grid-column: 1 / 10; padding-bottom: var(--spacing-05); }
+  .hero h1 { margin: 0 0 var(--spacing-07); font-family: var(--font-serif); font-weight: 300; }
+  .hero__role { margin: 0 0 var(--spacing-05); }
+  .hero__intro { margin: 0 0 var(--spacing-09); color: var(--text-secondary); max-width: 58ch; }
+  .hero__actions { display: flex; gap: var(--spacing-01); }
+  .hero__photo { grid-column: 11 / 17; background: var(--layer-01); aspect-ratio: 1; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; margin: 0; }
+  .hero__photo img { width: 88%; }
+  .status { display: inline-flex; align-items: center; gap: var(--spacing-03); color: var(--text-secondary); margin-bottom: var(--spacing-07); }
+  .status::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--support-success); }
+
+  .section { padding: var(--spacing-12) 0; }
+  .section--layer { background: var(--layer-01); }
+  .section h2 { grid-column: 1 / 17; margin: 0 0 var(--spacing-10); font-family: var(--font-serif); font-weight: 300; }
+
+  /* Timeline (the career is a real sequence) */
+  .timeline { grid-column: 1 / 13; list-style: none; margin: 0; padding: 0; }
+  .step { display: grid; grid-template-columns: 200px 1fr; column-gap: var(--spacing-09); padding-bottom: var(--spacing-09); position: relative; }
+  .step__period { color: var(--text-helper); padding-top: 4px; }
+  .step__body { border-left: 1px solid var(--border-strong); padding-left: var(--spacing-07); position: relative; }
+  .step__body::before { content: ''; position: absolute; left: -5px; top: 10px; width: 9px; height: 9px; background: var(--background); border: 1px solid var(--text-primary); }
+  .step:first-child .step__body::before { background: var(--link-primary); border-color: var(--link-primary); }
+  .step h3 { margin: 0 0 var(--spacing-02); }
+  .step__org { margin: 0 0 var(--spacing-04); color: var(--text-secondary); }
+  .step ul { margin: 0; padding-left: var(--spacing-05); color: var(--text-secondary); max-width: 68ch; }
+  .step li + li { margin-top: var(--spacing-02); }
+
+  /* Projects: one featured project + three tiles */
+  .featured { grid-column: 1 / 17; display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); column-gap: var(--grid-gutter); margin-bottom: var(--spacing-09); color: var(--text-primary); }
+  .featured:hover { text-decoration: none; color: var(--text-primary); }
+  .featured img { grid-column: 1 / 10; aspect-ratio: 16 / 10; object-fit: cover; width: 100%; }
+  .featured__body { grid-column: 10 / 17; align-self: center; }
+  .featured h3 { margin: 0 0 var(--spacing-04); font-family: var(--font-serif); font-weight: 300; }
+  .featured p { color: var(--text-secondary); margin: 0 0 var(--spacing-06); }
+  .cards { grid-column: 1 / 17; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--grid-gutter); }
+  .card { color: var(--text-primary); }
+  .card:hover { text-decoration: none; color: var(--text-primary); }
+  .card:hover h3 { text-decoration: underline; }
+  .card img { aspect-ratio: 16 / 10; object-fit: cover; width: 100%; margin-bottom: var(--spacing-05); }
+  .card h3 { margin: 0 0 var(--spacing-03); }
+  .card p { margin: 0 0 var(--spacing-05); color: var(--text-secondary); }
+  .tags { display: flex; flex-wrap: wrap; gap: var(--spacing-03); }
+
+  /* Skills + education */
+  .split { grid-column: 1 / 17; display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--spacing-12); }
+  .split h3 { margin: 0 0 var(--spacing-06); }
+  .skill-row { display: grid; grid-template-columns: 160px 1fr; gap: var(--spacing-05); padding: var(--spacing-05) 0; border-top: 1px solid var(--border-subtle); }
+  .skill-row dt { color: var(--text-secondary); }
+  .skill-row dd { margin: 0; }
+  .degree { padding: var(--spacing-05) 0; border-top: 1px solid var(--border-subtle); }
+  .degree h4 { margin: 0 0 var(--spacing-02); }
+  .degree p { margin: 0; color: var(--text-secondary); }
+
+  /* Contact: Carbon form */
+  .contact__text { grid-column: 1 / 7; }
+  .contact__text p { color: var(--text-secondary); margin: 0 0 var(--spacing-07); max-width: 40ch; }
+  .contact__text ul { list-style: none; margin: 0; padding: 0; }
+  .contact__text li { padding: var(--spacing-03) 0; }
+  form { grid-column: 9 / 17; display: grid; gap: var(--spacing-06); }
+  label { display: block; color: var(--text-secondary); margin-bottom: var(--spacing-03); }
+  input, textarea {
+    width: 100%; font: 400 14px/18px var(--font-sans); letter-spacing: 0.16px;
+    color: var(--text-primary); background: var(--layer-01);
+    border: 0; border-bottom: 1px solid var(--border-strong);
+    padding: 11px var(--spacing-05); min-height: 40px;
+  }
+  textarea { min-height: 128px; resize: vertical; }
+  input:focus, textarea:focus { outline: 2px solid var(--focus); outline-offset: -2px; }
+  form .btn { justify-self: start; }
+
+  footer { border-top: 1px solid var(--border-subtle); padding: var(--spacing-07) 0; color: var(--text-helper); }
+  footer .grid > * { grid-column: 1 / 17; margin: 0; }
+
+  @media (max-width: 1055px) {
+    .hero__text, .hero__photo, .timeline, .featured, .cards, .split, .contact__text, form, .shell nav { grid-column: 1 / -1; }
+    .shell__name { grid-column: 1 / 3; } .shell nav { grid-column: 3 / -1; }
+    .hero__photo { max-width: 480px; margin-top: var(--spacing-09); }
+    .featured { grid-template-columns: 1fr; row-gap: var(--spacing-06); }
+    .featured img, .featured__body { grid-column: 1 / -1; }
+    .split { grid-template-columns: 1fr; row-gap: var(--spacing-10); }
+    form { margin-top: var(--spacing-09); }
+  }
+  @media (max-width: 671px) {
+    .shell nav a:not(:last-child) { display: none; }
+    .cards { grid-template-columns: 1fr; row-gap: var(--spacing-09); }
+    .step { grid-template-columns: 1fr; row-gap: var(--spacing-03); }
+    .step__period { padding-left: var(--spacing-07); }
+    .hero__actions { flex-direction: column; }
+  }
+</style>
+</head>
+<body class="theme-g10">
+
+<header class="shell">
+  <div class="grid">
+    <a class="shell__name" href="#">Soulé Soumaré</a>
+    <nav aria-label="Navigation principale">
+      <a href="#parcours">Parcours</a>
+      <a href="#projets">Projets</a>
+      <a href="#competences">Compétences</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="grid">
+      <div class="hero__text">
+        <p class="status body-01">En poste chez Opensee</p>
+        <h1 class="fluid-display-04">Soulé Soumaré</h1>
+        <p class="hero__role heading-04">Frontend Engineer, spécialisé en React, TypeScript et automatisation des tests.</p>
+        <p class="hero__intro body-02">Je développe les interfaces d'une plateforme SaaS de la finance à Paris, et je construis les tests unitaires, d'intégration et E2E qui les gardent fiables d'une version à l'autre.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#">Télécharger le CV
+            <svg width="16" height="16" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M26 15l-1.41-1.41L17 21.17V2h-2v19.17l-7.59-7.58L6 15l10 10 10-10zM26 24v4H6v-4H4v4a2 2 0 002 2h20a2 2 0 002-2v-4z"/></svg>
+          </a>
+          <a class="btn btn--tertiary" href="#contact">Me contacter</a>
+        </div>
+      </div>
+      <figure class="hero__photo"><img src="../../src/assets/sds.png" alt="Portrait de Soulé Soumaré"></figure>
+    </div>
+  </section>
+
+  <section class="section section--layer" id="parcours">
+    <div class="grid">
+      <h2 class="fluid-heading-06">Parcours</h2>
+      <ol class="timeline">
+        <li class="step">
+          <p class="step__period body-01">06/2026 – présent</p>
+          <div class="step__body">
+            <h3 class="heading-03">Frontend Engineer, CDI</h3>
+            <p class="step__org body-01">Opensee, Puteaux</p>
+            <ul class="body-02"><li>Fonctionnalités React/TypeScript sur les produits Opensee</li><li>Couverture de tests Vitest et Playwright, frontend et API NestJS</li><li>Collaboration avec les équipes backend, DevOps, analytics et IA</li></ul>
+          </div>
+        </li>
+        <li class="step">
+          <p class="step__period body-01">11/2025 – 06/2026</p>
+          <div class="step__body">
+            <h3 class="heading-03">Frontend Engineer (Testing &amp; Quality), stage</h3>
+            <p class="step__org body-01">Opensee, Puteaux</p>
+            <ul class="body-02"><li>Réécriture des tests unitaires React après la migration depuis Angular</li><li>Réactivation des pipelines CI/CD GitLab</li><li>Contribution à la console Settings centralisée</li></ul>
+          </div>
+        </li>
+        <li class="step">
+          <p class="step__period body-01">03/2025 – 08/2025</p>
+          <div class="step__body">
+            <h3 class="heading-03">Développeur mobile et API, freelance</h3>
+            <p class="step__org body-01">HudHud Shipping, à distance</p>
+            <ul class="body-02"><li>Deux applications Flutter, client et livreur</li><li>Publication sur Google Play et l'App Store</li></ul>
+          </div>
+        </li>
+        <li class="step">
+          <p class="step__period body-01">2024 – 2026</p>
+          <div class="step__body">
+            <h3 class="heading-03">Master Expert IT, Développement et Big Data</h3>
+            <p class="step__org body-01">École IRIS, Paris</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="projets">
+    <div class="grid">
+      <h2 class="fluid-heading-06">Projets</h2>
+      <a class="featured" href="#">
+        <img src="../../src/assets/images/hudhud-preview.png" alt="">
+        <div class="featured__body">
+          <h3 class="heading-05">HudHud Shipping</h3>
+          <p class="body-02">Deux applications mobiles Flutter, une API REST Spring Boot et une console d'administration React pour une agence de livraison internationale. Publiées sur Google Play et l'App Store.</p>
+          <div class="tags"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Spring Boot</span><span class="tag">React</span></div>
+        </div>
+      </a>
+      <div class="cards">
+        <a class="card" href="#"><img src="../../src/assets/images/sumlogic-preview.png" alt=""><h3 class="heading-03">SumLogic</h3><p class="body-01">Puzzle mathématique multiplateforme avec défis quotidiens.</p><div class="tags"><span class="tag">Flutter</span><span class="tag">Firebase</span></div></a>
+        <a class="card" href="#"><img src="../../src/assets/images/datavise-preview.jpeg" alt=""><h3 class="heading-03">Data Vise</h3><p class="body-01">Tableaux de bord de données en glisser-déposer.</p><div class="tags"><span class="tag">React</span><span class="tag">Elasticsearch</span></div></a>
+        <a class="card" href="#"><img src="../../src/assets/images/apsj-preview.jpg" alt=""><h3 class="heading-03">APSJ.org</h3><p class="body-01">Site associatif, référencement et administration.</p><div class="tags"><span class="tag">WordPress</span><span class="tag">SEO</span></div></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--layer" id="competences">
+    <div class="grid">
+      <h2 class="fluid-heading-06">Compétences et formation</h2>
+      <div class="split">
+        <div>
+          <h3 class="heading-03">Compétences</h3>
+          <dl>
+            <div class="skill-row"><dt class="body-01">Testing</dt><dd class="body-02">Playwright, Vitest, Jest, React Testing Library, Supertest</dd></div>
+            <div class="skill-row"><dt class="body-01">Frontend</dt><dd class="body-02">React, TypeScript, JavaScript, HTML, CSS</dd></div>
+            <div class="skill-row"><dt class="body-01">Backend</dt><dd class="body-02">Node.js, NestJS, Express.js, Spring Boot</dd></div>
+            <div class="skill-row"><dt class="body-01">Outillage</dt><dd class="body-02">GitLab CI/CD, Docker, Git, PostgreSQL</dd></div>
+            <div class="skill-row"><dt class="body-01">Langues</dt><dd class="body-02">Français, anglais</dd></div>
+          </dl>
+        </div>
+        <div>
+          <h3 class="heading-03">Formation</h3>
+          <div class="degree"><h4 class="heading-02">Master Expert IT, Développement et Big Data</h4><p class="body-01">École IRIS, Paris, 2024 – 2026</p></div>
+          <div class="degree"><h4 class="heading-02">Licence Réseaux et Télécommunications</h4><p class="body-01">IUP, Nouakchott, 2021 – 2024</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="grid">
+      <h2 class="fluid-heading-06">Contact</h2>
+      <div class="contact__text">
+        <p class="body-02">Une question, un projet ou une opportunité : laissez un message, il arrive directement dans ma boîte mail.</p>
+        <ul class="body-02"><li><a href="#">LinkedIn</a></li><li><a href="#">GitHub</a></li><li><a href="#">sourtoumo@gmail.com</a></li></ul>
+      </div>
+      <form onsubmit="return false">
+        <div><label class="label-01" for="name">Nom</label><input id="name" autocomplete="name"></div>
+        <div><label class="label-01" for="email">E-mail</label><input id="email" type="email" autocomplete="email"></div>
+        <div><label class="label-01" for="msg">Message</label><textarea id="msg"></textarea></div>
+        <button class="btn btn--primary" type="submit">Envoyer le message
+          <svg width="16" height="16" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M27.71 4.29a1 1 0 00-1.05-.23l-22 8a1 1 0 000 1.87l9.6 3.84 3.84 9.6a1 1 0 00.92.63 1 1 0 00.92-.66l8-22a1 1 0 00-.23-1.05zM19 24.2l-2.79-7L21 12.41 19.59 11l-4.83 4.83L7.8 13 25.33 6.67z"/></svg>
+        </button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="body-01"><div class="grid"><p>© 2026 Soulé Soumaré</p></div></footer>
+</body>
+</html>

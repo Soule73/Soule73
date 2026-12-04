@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette A · Manifeste</title>
+<link rel="stylesheet" href="carbon-tokens.css">
+<style>
+  /* Header: Carbon UI shell, 48px */
+  .shell {
+    position: sticky; top: 0; z-index: 10;
+    background: var(--background);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+  .shell .grid { height: 48px; align-items: center; }
+  .shell__name { grid-column: 1 / 5; color: var(--text-primary); font-weight: 600; font-size: 14px; }
+  .shell__name:hover { text-decoration: none; color: var(--text-primary); }
+  .shell nav { grid-column: 5 / 17; display: flex; justify-content: flex-end; height: 100%; }
+  .shell nav a {
+    display: flex; align-items: center; height: 100%;
+    padding: 0 var(--spacing-05);
+    color: var(--text-secondary); font-size: 14px; letter-spacing: 0.16px;
+  }
+  .shell nav a:hover { background: var(--layer-hover-01); color: var(--text-primary); text-decoration: none; }
+  .shell nav .shell__cv { color: var(--link-primary); }
+
+  /* Hero */
+  .hero { padding: var(--spacing-13) 0 var(--spacing-12); }
+  .hero__who { grid-column: 1 / 17; color: var(--text-secondary); margin: 0 0 var(--spacing-07); }
+  .hero h1 { grid-column: 1 / 15; margin: 0; }
+  .hero__facts {
+    grid-column: 1 / 17;
+    display: grid; grid-template-columns: repeat(4, 1fr); column-gap: var(--grid-gutter);
+    margin-top: var(--spacing-12);
+  }
+  .fact { border-top: 1px solid var(--text-primary); padding-top: var(--spacing-05); }
+  .fact dt { color: var(--text-helper); margin-bottom: var(--spacing-02); }
+  .fact dd { margin: 0; }
+  .hero__actions { grid-column: 1 / 17; display: flex; gap: var(--spacing-01); margin-top: var(--spacing-09); }
+
+  /* Sections 4/12 */
+  .section { border-top: 1px solid var(--border-subtle); padding: var(--spacing-10) 0 var(--spacing-12); }
+  .section__title { grid-column: 1 / 5; margin: 0; }
+  .section__body { grid-column: 5 / 17; }
+  .lead { margin: 0 0 var(--spacing-09); max-width: 64ch; color: var(--text-secondary); }
+
+  /* Experience: structured list */
+  .job { display: grid; grid-template-columns: 3fr 9fr; column-gap: var(--grid-gutter); padding: var(--spacing-06) 0; border-bottom: 1px solid var(--border-subtle); }
+  .job:first-child { padding-top: 0; }
+  .job__period { color: var(--text-helper); }
+  .job h3 { margin: 0 0 var(--spacing-02); }
+  .job__company { color: var(--text-secondary); margin: 0 0 var(--spacing-04); }
+  .job ul { margin: 0; padding-left: var(--spacing-05); color: var(--text-secondary); max-width: 72ch; }
+  .job li + li { margin-top: var(--spacing-03); }
+
+  /* Projects: 2-column tiles */
+  .projects { display: grid; grid-template-columns: 1fr 1fr; gap: var(--spacing-01); }
+  .project { background: var(--layer-01); color: var(--text-primary); display: flex; flex-direction: column; transition: background var(--duration-fast-02) var(--ease-productive); }
+  .project:hover { background: var(--layer-hover-01); text-decoration: none; color: var(--text-primary); }
+  .project img { aspect-ratio: 16 / 9; object-fit: cover; width: 100%; }
+  .project__body { padding: var(--spacing-05) var(--spacing-05) var(--spacing-07); }
+  .project h3 { margin: 0 0 var(--spacing-03); }
+  .project p { margin: 0 0 var(--spacing-05); color: var(--text-secondary); }
+  .project__tags { display: flex; flex-wrap: wrap; gap: var(--spacing-03); }
+
+  /* Skills */
+  .skills { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: var(--grid-gutter); }
+  .skills h3 { margin: 0 0 var(--spacing-05); padding-bottom: var(--spacing-03); border-bottom: 1px solid var(--border-subtle); }
+  .skills ul { list-style: none; margin: 0; padding: 0; }
+  .skills li { padding: var(--spacing-03) 0; color: var(--text-secondary); }
+
+  /* Contact */
+  .contact__mail { display: inline-block; max-width: 100%; overflow-wrap: anywhere; margin: 0 0 var(--spacing-09); color: var(--text-primary); }
+  .contact__mail:hover { color: var(--link-primary); }
+  .contact__links { display: flex; gap: var(--spacing-07); }
+
+  footer { border-top: 1px solid var(--border-subtle); padding: var(--spacing-07) 0; color: var(--text-helper); }
+  footer .grid > * { grid-column: 1 / 17; }
+
+  @media (max-width: 1055px) {
+    .hero h1, .hero__who, .hero__facts, .hero__actions, .section__title, .section__body, .shell nav { grid-column: 1 / -1; }
+    .shell__name { grid-column: 1 / 3; }
+    .shell nav { grid-column: 3 / -1; }
+    .section__title { margin-bottom: var(--spacing-07); }
+    .hero__facts { grid-template-columns: 1fr 1fr; row-gap: var(--spacing-07); }
+    .skills { grid-template-columns: 1fr 1fr; row-gap: var(--spacing-07); }
+  }
+  @media (max-width: 671px) {
+    .shell nav a:not(.shell__cv) { display: none; }
+    .hero { padding-top: var(--spacing-11); }
+    .projects, .skills, .hero__facts { grid-template-columns: 1fr; }
+    .job { grid-template-columns: 1fr; row-gap: var(--spacing-03); }
+    .hero__actions { flex-direction: column; }
+  }
+</style>
+</head>
+<body class="theme-white">
+
+<header class="shell">
+  <div class="grid">
+    <a class="shell__name" href="#">Soulé Soumaré</a>
+    <nav aria-label="Navigation principale">
+      <a href="#experience">Expérience</a>
+      <a href="#projets">Projets</a>
+      <a href="#competences">Compétences</a>
+      <a href="#contact">Contact</a>
+      <a class="shell__cv" href="#">CV</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="grid">
+      <p class="hero__who heading-03">Soulé Soumaré, Frontend Engineer chez Opensee</p>
+      <h1 class="fluid-display-04">Des interfaces fiables, testées de bout en bout.</h1>
+
+      <dl class="hero__facts">
+        <div class="fact"><dt class="label-01">Poste</dt><dd class="body-02">Frontend Engineer, CDI</dd></div>
+        <div class="fact"><dt class="label-01">Entreprise</dt><dd class="body-02">Opensee, SaaS fintech</dd></div>
+        <div class="fact"><dt class="label-01">Spécialité</dt><dd class="body-02">React, TypeScript, testing</dd></div>
+        <div class="fact"><dt class="label-01">Basé à</dt><dd class="body-02">Paris, France</dd></div>
+      </dl>
+
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="#projets">Voir les projets
+          <svg width="16" height="16" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M18 6l-1.43 1.393L24.15 15H4v2h20.15l-7.58 7.573L18 26l10-10L18 6z"/></svg>
+        </a>
+        <a class="btn btn--tertiary" href="#">Télécharger le CV
+          <svg width="16" height="16" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M26 15l-1.41-1.41L17 21.17V2h-2v19.17l-7.59-7.58L6 15l10 10 10-10zM26 24v4H6v-4H4v4a2 2 0 002 2h20a2 2 0 002-2v-4z"/></svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="experience">
+    <div class="grid">
+      <h2 class="section__title heading-05">Expérience</h2>
+      <div class="section__body">
+        <p class="lead body-02">Frontend Engineer chez Opensee, spécialisé en React, TypeScript et automatisation des tests : architecture de tests unitaires, E2E et d'intégration, pipelines CI/CD GitLab et API NestJS.</p>
+
+        <article class="job">
+          <p class="job__period body-01">06/2026 – présent</p>
+          <div>
+            <h3 class="heading-03">Frontend Engineer, CDI</h3>
+            <p class="job__company body-01">Opensee, Puteaux</p>
+            <ul class="body-02">
+              <li>Développement de fonctionnalités React/TypeScript sur les produits Opensee</li>
+              <li>Couverture de tests Vitest et Playwright sur le frontend et l'API NestJS</li>
+              <li>Collaboration avec les équipes backend, DevOps, analytics et IA</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="job">
+          <p class="job__period body-01">11/2025 – 06/2026</p>
+          <div>
+            <h3 class="heading-03">Frontend Engineer (Testing &amp; Quality), stage</h3>
+            <p class="job__company body-01">Opensee, Puteaux</p>
+            <ul class="body-02">
+              <li>Réécriture des tests unitaires React après la migration depuis Angular</li>
+              <li>Tests Vitest, Supertest et Playwright sur un backend NestJS et une application d'IA agentique</li>
+              <li>Contribution à la console Settings centralisée des produits Opensee</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="job">
+          <p class="job__period body-01">03/2025 – 08/2025</p>
+          <div>
+            <h3 class="heading-03">Développeur mobile et API, freelance</h3>
+            <p class="job__company body-01">HudHud Shipping, à distance</p>
+            <ul class="body-02">
+              <li>Deux applications Flutter, client et livreur</li>
+              <li>Publication sur Google Play et l'App Store</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="projets">
+    <div class="grid">
+      <h2 class="section__title heading-05">Projets</h2>
+      <div class="section__body">
+        <div class="projects">
+          <a class="project" href="#">
+            <img src="../../src/assets/images/hudhud-preview.png" alt="">
+            <div class="project__body">
+              <h3 class="heading-03">HudHud Shipping</h3>
+              <p class="body-01">Deux applications mobiles Flutter, une API Spring Boot et une console d'administration React pour une agence de livraison internationale.</p>
+              <div class="project__tags"><span class="tag">Flutter</span><span class="tag">Spring Boot</span><span class="tag">React</span></div>
+            </div>
+          </a>
+          <a class="project" href="#">
+            <img src="../../src/assets/images/sumlogic-preview.png" alt="">
+            <div class="project__body">
+              <h3 class="heading-03">SumLogic</h3>
+              <p class="body-01">Puzzle mathématique entre Sudoku et Killer Sudoku, avec défis quotidiens et statistiques. Android, Web, Windows, macOS et Linux.</p>
+              <div class="project__tags"><span class="tag">Flutter</span><span class="tag">Firebase</span><span class="tag">PWA</span></div>
+            </div>
+          </a>
+          <a class="project" href="#">
+            <img src="../../src/assets/images/datavise-preview.jpeg" alt="">
+            <div class="project__body">
+              <h3 class="heading-03">Data Vise</h3>
+              <p class="body-01">Plateforme SaaS de visualisation de données : tableaux de bord en glisser-déposer et graphiques interactifs.</p>
+              <div class="project__tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Elasticsearch</span></div>
+            </div>
+          </a>
+          <a class="project" href="#">
+            <img src="../../src/assets/images/apsj-preview.jpg" alt="">
+            <div class="project__body">
+              <h3 class="heading-03">APSJ.org</h3>
+              <p class="body-01">Site de l'Association de Promotion de la Santé des Jeunes, conçu, référencé et administré de bout en bout.</p>
+              <div class="project__tags"><span class="tag">WordPress</span><span class="tag">MySQL</span><span class="tag">SEO</span></div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="competences">
+    <div class="grid">
+      <h2 class="section__title heading-05">Compétences</h2>
+      <div class="section__body skills">
+        <div>
+          <h3 class="heading-02">Testing et qualité</h3>
+          <ul class="body-02"><li>Playwright</li><li>Vitest</li><li>Jest</li><li>React Testing Library</li><li>Supertest</li></ul>
+        </div>
+        <div>
+          <h3 class="heading-02">Stack principale</h3>
+          <ul class="body-02"><li>React</li><li>TypeScript</li><li>Node.js</li><li>NestJS</li><li>Express.js</li></ul>
+        </div>
+        <div>
+          <h3 class="heading-02">Outillage</h3>
+          <ul class="body-02"><li>GitLab CI/CD</li><li>Docker</li><li>Flutter</li><li>Spring Boot</li><li>PostgreSQL</li></ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="contact">
+    <div class="grid">
+      <h2 class="section__title heading-05">Contact</h2>
+      <div class="section__body">
+        <p class="lead body-02">Une question, un projet ou une opportunité : écrivez-moi.</p>
+        <a class="contact__mail fluid-heading-06" href="#">sourtoumo@gmail.com</a>
+        <div class="contact__links body-02">
+          <a href="#">LinkedIn</a><a href="#">GitHub</a><a href="#">Télécharger le CV</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="body-01"><div class="grid"><p>© 2026 Soulé Soumaré</p></div></footer>
+</body>
+</html>
