@@ -8,6 +8,10 @@
   z-index: 10;
   border-block-end: 1px solid token('border-subtle-01');
   background-color: token('background');
+
+  @include print {
+    display: none;
+  }
 }
 
 .grid {

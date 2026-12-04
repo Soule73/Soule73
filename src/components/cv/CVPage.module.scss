@@ -1,15 +1,22 @@
-// Page around the printable CV document (the document keeps CV.css, which is
-// also inlined into the PDF export).
+// Page around the CV sheet. In print only the sheet remains.
 
 @use 'tokens' as *;
 @use 'components' as *;
 
 .page {
   padding-block: spacing('11') spacing('12');
+
+  @include print {
+    padding: 0;
+  }
 }
 
 .grid {
   @include grid;
+
+  @include print {
+    display: none;
+  }
 }
 
 .head {
@@ -21,7 +28,7 @@
   }
 }
 
-.title {
+.heading {
   margin: 0 0 spacing('05');
   @include font-family('serif');
   @include type-style('fluid-heading-05');
@@ -47,7 +54,18 @@
   @include button-primary;
 }
 
+.hint {
+  margin: spacing('03') 0 0;
+  color: token('text-helper');
+  @include type-style('helper-text-01');
+}
+
 .document {
-  padding-inline: spacing('05');
-  overflow-x: auto;
+  @include breakpoint-up('md') {
+    padding-inline: spacing('05');
+  }
+
+  @include print {
+    padding: 0;
+  }
 }

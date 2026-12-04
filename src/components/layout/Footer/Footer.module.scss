@@ -5,6 +5,10 @@
   border-block-start: 1px solid token('border-subtle-01');
   color: token('text-helper');
   @include type-style('body-01');
+
+  @include print {
+    display: none;
+  }
 }
 
 .grid {

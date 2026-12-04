@@ -52,3 +52,10 @@ $header-height: 3rem; // 48px, UI shell Carbon
     }
   }
 }
+
+// Print-only styles (the CV is exported to PDF through the browser's print).
+@mixin print {
+  @media print {
+    @content;
+  }
+}

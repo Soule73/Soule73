@@ -22,14 +22,14 @@ Note: `PORTFOLIO_README.md` describes an older Vite version of the project and i
 
 ## Architecture
 
-- **Single-page portfolio**: [src/app/page.tsx](src/app/page.tsx) composes the story chapters in `src/components/home/` (Hero, Career, Method, Projects, Expertise, Contact); each chapter wraps its content in `ui/Chapter`. A separate `/cv` route renders [src/components/cv/CV.tsx](src/components/cv/CV.tsx) (the CV document still has its own legacy `CV.css`).
+- **Single-page portfolio**: [src/app/page.tsx](src/app/page.tsx) composes the story chapters in `src/components/home/` (Hero, Career, Method, Projects, Expertise, Contact); each chapter wraps its content in `ui/Chapter`. A separate `/cv` route renders [src/components/cv/CV.tsx](src/components/cv/CV.tsx).
 - **Layout/theme**: [src/app/layout.tsx](src/app/layout.tsx) loads the fonts and `globals.scss`, runs `themeBootScript` from [src/lib/theme.ts](src/lib/theme.ts) in `<head>` (sets `data-theme` from localStorage or the system preference, and adds the `js` class that gates scroll-linked styles), and renders `EmotionRegistry`, Header and Footer from `src/components/layout/`. SEO metadata, OG, robots and verification live in [src/app/layout.tsx](src/app/layout.tsx); `opengraph-image.tsx`, `sitemap.ts`, `robots.ts`, `manifest.ts` are Next.js file-convention routes.
 - **Content sources** (edit these, not the components, to change content):
   - [src/lib/personal.ts](src/lib/personal.ts) — identity/contact/social info, read from `NEXT_PUBLIC_*` env vars with hardcoded fallbacks.
   - [src/data/story.ts](src/data/story.ts) — home page narrative: chapters, hero, career steps, method stages, skills, education.
   - [src/data/cvData.ts](src/data/cvData.ts) — data of the printable CV (experience, skills, education, availability `status`).
   - [src/components/projects/projectsData.tsx](src/components/projects/projectsData.tsx) — project list.
-- **CV PDF export**: [src/hooks/usePDFExport.ts](src/hooks/usePDFExport.ts) opens a print window with HTML built by `src/hooks/iInlineTemplate.ts` (inlined A4 print styles) — no PDF library.
+- **CV and PDF export**: the CV is one single-column A4 sheet (`CVDocument`, always g10) kept ATS-friendly: real text in reading order, standard section names, contact details in the body. The PDF is the browser's print of `/cv`: print styles (`@include print`) hide everything but the sheet, and `@page` sets A4 with no margin — no PDF library. The content must fit one page: after editing `cvData.ts`, check the print render (Playwright `page.pdf` with `preferCSSPageSize`).
 - **API routes** (`src/app/api/`):
   - `contact` — validates input with the rules in [src/lib/contact.ts](src/lib/contact.ts) (shared with the form) and sends mail via Nodemailer/Gmail (`GMAIL_USER`, `GMAIL_APP_PASSWORD`).
   - `github-stats` — aggregates GitHub user/repo stats (optional `GITHUB_TOKEN` for rate limits).
