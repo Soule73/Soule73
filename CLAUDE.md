@@ -16,32 +16,34 @@ There is no test suite. Verify changes with `npm run lint` and `npm run build`.
 
 ## Stack
 
-Next.js 16 App Router, React 19, TypeScript, Tailwind CSS v4 (via `@tailwindcss/postcss`, no tailwind.config), Heroicons, Nodemailer. Deployed on Vercel. Path alias `@/*` → `src/*`. UI copy and content data are in French; code comments and commit messages are English only (legacy French comments get translated when a file is rewritten). Commits follow Conventional Commits, with a short body only when it adds information.
+Next.js 16 App Router, React 19, TypeScript, Sass (CSS Modules) + Emotion, IBM Plex via `next/font`, `@carbon/icons-react`, Nodemailer. No Tailwind. Deployed on Vercel. Path alias `@/*` → `src/*`. UI copy and content data are in French; code comments and commit messages are English only (legacy French comments get translated when a file is rewritten). Commits follow Conventional Commits, with a short body only when it adds information.
 
 Note: `PORTFOLIO_README.md` describes an older Vite version of the project and is outdated; `README.md` is the GitHub profile README, not project docs.
 
 ## Architecture
 
-- **Single-page portfolio**: [src/app/page.tsx](src/app/page.tsx) composes section components (Hero, About, Skills, Projects, Contact). A separate `/cv` route renders [src/components/cv/CV.tsx](src/components/cv/CV.tsx).
-- **Layout/theme**: [src/app/template.tsx](src/app/template.tsx) wraps every page in `LayoutWrapper`, which owns the dark-mode state (toggles the `dark` class on `<html>`) and renders Header/Footer. SEO metadata, OG, robots and verification live in [src/app/layout.tsx](src/app/layout.tsx); `opengraph-image.tsx`, `sitemap.ts`, `robots.ts`, `manifest.ts` are Next.js file-convention routes.
+- **Single-page portfolio**: [src/app/page.tsx](src/app/page.tsx) composes the story chapters in `src/components/home/` (Hero, Career, Method, Projects, Expertise, Contact); each chapter wraps its content in `ui/Chapter`. A separate `/cv` route renders [src/components/cv/CV.tsx](src/components/cv/CV.tsx) (the CV document still has its own legacy `CV.css`).
+- **Layout/theme**: [src/app/layout.tsx](src/app/layout.tsx) loads the fonts and `globals.scss`, runs `themeBootScript` from [src/lib/theme.ts](src/lib/theme.ts) in `<head>` (sets `data-theme` from localStorage or the system preference, and adds the `js` class that gates scroll-linked styles), and renders `EmotionRegistry`, Header and Footer from `src/components/layout/`. SEO metadata, OG, robots and verification live in [src/app/layout.tsx](src/app/layout.tsx); `opengraph-image.tsx`, `sitemap.ts`, `robots.ts`, `manifest.ts` are Next.js file-convention routes.
 - **Content sources** (edit these, not the components, to change content):
   - [src/lib/personal.ts](src/lib/personal.ts) — identity/contact/social info, read from `NEXT_PUBLIC_*` env vars with hardcoded fallbacks.
-  - [src/data/cvData.ts](src/data/cvData.ts) — CV data (experience, skills, education, availability `status`), also consumed by Skills.
+  - [src/data/story.ts](src/data/story.ts) — home page narrative: chapters, hero, career steps, method stages, skills, education.
+  - [src/data/cvData.ts](src/data/cvData.ts) — data of the printable CV (experience, skills, education, availability `status`).
   - [src/components/projects/projectsData.tsx](src/components/projects/projectsData.tsx) — project list.
 - **CV PDF export**: [src/hooks/usePDFExport.ts](src/hooks/usePDFExport.ts) opens a print window with HTML built by `src/hooks/iInlineTemplate.ts` (inlined A4 print styles) — no PDF library.
 - **API routes** (`src/app/api/`):
-  - `contact` — validates form input and sends mail via Nodemailer/Gmail (`GMAIL_USER`, `GMAIL_APP_PASSWORD`).
+  - `contact` — validates input with the rules in [src/lib/contact.ts](src/lib/contact.ts) (shared with the form) and sends mail via Nodemailer/Gmail (`GMAIL_USER`, `GMAIL_APP_PASSWORD`).
   - `github-stats` — aggregates GitHub user/repo stats (optional `GITHUB_TOKEN` for rate limits).
 - **Email templates**: [src/lib/email-template-engine.ts](src/lib/email-template-engine.ts) renders `{{variable}}` templates. For serverless compatibility it imports the `.js` versions in `src/templates/emails/` (each exports the HTML as a string), not the `.html` files — the `.html` files are editing sources, so keep each `.html`/`.js` pair in sync. New templates must be added to the `importTemplate` switch. See `src/templates/emails/README.md`.
 - **Dev-only pages**: [next.config.ts](next.config.ts) adds `*.dev.tsx`/`*.dev.ts` to `pageExtensions` only when `NODE_ENV=development`, so `test-contact/page.dev.tsx` and `api/test-email/route.dev.ts` exist in dev and are excluded from production builds.
 - Remote images must be whitelisted in `images.remotePatterns` in `next.config.ts`.
 
-## Design system (redesign in progress)
+## Design system
 
-The site is being redesigned on top of the IBM Carbon Design System (v11). The app still uses Tailwind until the redesign is implemented; new UI code must use the design system below, never Tailwind or ad-hoc values.
+The site is built on the IBM Carbon Design System (v11). UI code must use the design system below, never ad-hoc values.
 
 - **Source of truth**: [src/styles/tokens/](src/styles/tokens/) (palette, themes, spacing, layout, motion, typography). Values are copied from the official `@carbon/*` packages; do not change them unless Carbon changes. Base Carbon components are Sass mixins in [src/styles/components/](src/styles/components/); [src/styles/_design-system.scss](src/styles/_design-system.scss) emits every token as a `--cds-*` CSS custom property plus the base styles (include it once, at the root).
 - **Rules**: no raw colors, sizes, spacing or durations in components. Use `token()`, `spacing()`, `type-style()`, `font-family()`, `duration()`, `motion()` and the breakpoint mixins. Only the colors in `$palette` are allowed, and components go through semantic theme tokens, not the palette. Plex Serif for the name and chapter headings, Plex Sans for everything else, Plex Mono only for code. One accent color (blue-60), no gradients, glows or decorative shadows. Every animation must have a reduced-motion fallback.
+- **Styling split**: server components use Sass modules (`*.module.scss`, `@use 'tokens' as *;` and `@use 'components' as *;` resolve through `sassOptions.loadPaths`). Emotion is reserved for the animated client components (header progress and chapter nav, career timeline, method pipeline, projects index); in Emotion use the typed helpers in [src/styles/tokens.ts](src/styles/tokens.ts), which return `--cds-*` references. Scroll-linked components go through [src/hooks/useScrollFrame.ts](src/hooks/useScrollFrame.ts).
 - **Themes**: g10 is the default; g100 (dark) is applied with `data-theme="g100"` on `<html>`.
 - **Approved design**: [design/mockups/final.html](design/mockups/final.html) (story-style single page: full-height hero photo, Parcours timeline, Méthode pipeline, projects index with cursor preview). Other files in `design/mockups/` are earlier explorations.
 - **Living reference**: [design/design-system/index.html](design/design-system/index.html) is generated from the Sass (rebuild with `npm run design:board`) and reads its tokens from the compiled CSS. Serve the repo over HTTP to view it; Playwright blocks `file://`.

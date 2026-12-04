@@ -1,0 +1,42 @@
+// Story chapter: full-width band holding the Carbon grid and a serif heading.
+
+@use 'tokens' as *;
+
+.chapter {
+  padding-block: spacing('12');
+  scroll-margin-block-start: $header-height;
+}
+
+.layer {
+  background-color: token('layer-01');
+}
+
+.grid {
+  @include grid;
+}
+
+.head {
+  grid-column: 1 / -1;
+  margin-block-end: spacing('10');
+
+  @include breakpoint-up('lg') {
+    grid-column: 1 / 13;
+  }
+}
+
+.title {
+  margin: 0 0 spacing('05');
+  @include font-family('serif');
+  @include type-style('fluid-heading-05');
+}
+
+.intro {
+  max-inline-size: 60ch;
+  margin: 0;
+  color: token('text-secondary');
+}
+
+// Direct content spans the whole grid; sections lay out their own columns.
+.body {
+  grid-column: 1 / -1;
+}

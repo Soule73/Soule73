@@ -1,0 +1,13 @@
+// The design system, included once for the whole app.
+@use 'design-system';
+@use 'tokens' as *;
+
+html {
+  scroll-behavior: smooth;
+}
+
+@include reduced-motion {
+  html {
+    scroll-behavior: auto;
+  }
+}

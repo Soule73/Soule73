@@ -1,0 +1,53 @@
+// Page around the printable CV document (the document keeps CV.css, which is
+// also inlined into the PDF export).
+
+@use 'tokens' as *;
+@use 'components' as *;
+
+.page {
+  padding-block: spacing('11') spacing('12');
+}
+
+.grid {
+  @include grid;
+}
+
+.head {
+  grid-column: 1 / -1;
+  margin-block-end: spacing('10');
+
+  @include breakpoint-up('lg') {
+    grid-column: 1 / 13;
+  }
+}
+
+.title {
+  margin: 0 0 spacing('05');
+  @include font-family('serif');
+  @include type-style('fluid-heading-05');
+}
+
+.lead {
+  max-inline-size: 60ch;
+  margin: 0 0 spacing('09');
+  color: token('text-secondary');
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: spacing('01');
+
+  @include breakpoint-up('md') {
+    flex-direction: row;
+  }
+}
+
+.primary {
+  @include button-primary;
+}
+
+.document {
+  padding-inline: spacing('05');
+  overflow-x: auto;
+}

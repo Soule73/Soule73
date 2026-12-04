@@ -1,0 +1,138 @@
+// Hero: the name set in large serif, the portrait at full height on the right.
+// The opening sequence runs with CSS animations only (no JavaScript needed);
+// the global reduced-motion rule shortens them to their end state.
+
+@use 'tokens' as *;
+
+.hero {
+  position: relative;
+}
+
+.grid {
+  @include grid;
+
+  @include breakpoint-up('lg') {
+    min-block-size: calc(100vh - #{$header-height});
+    align-items: center;
+  }
+}
+
+.text {
+  grid-column: 1 / -1;
+  padding-block: spacing('11');
+
+  @include breakpoint-up('lg') {
+    grid-column: 1 / 10;
+  }
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: spacing('03');
+  margin: 0 0 spacing('07');
+  color: token('text-secondary');
+  @include type-style('body-01');
+
+  &::before {
+    content: '';
+    inline-size: spacing('03');
+    block-size: spacing('03');
+    border-radius: 50%;
+    background-color: token('support-success');
+  }
+}
+
+.name {
+  margin: 0 0 spacing('07');
+  @include font-family('serif');
+  @include type-style('fluid-display-04');
+}
+
+// Each line is a mask; its text rises into place.
+.line {
+  display: block;
+  overflow: hidden;
+  padding-block-end: 0.08em;
+
+  > span {
+    display: block;
+    animation: rise duration('slow-02') motion('standard', 'expressive') both;
+  }
+
+  &:nth-child(2) > span {
+    animation-delay: 90ms;
+  }
+}
+
+.role {
+  margin: 0 0 spacing('05');
+  @include type-style('heading-04');
+}
+
+.intro {
+  max-inline-size: 58ch;
+  margin: 0 0 spacing('09');
+  color: token('text-secondary');
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: spacing('01');
+
+  @include breakpoint-up('md') {
+    flex-direction: row;
+  }
+}
+
+// Supporting lines fade in after the name, one after the other.
+.reveal {
+  animation: fade-up duration('slow-01') motion('entrance', 'productive') both;
+
+  &.role { animation-delay: 300ms; }
+  &.intro { animation-delay: 380ms; }
+  &.actions { animation-delay: 460ms; }
+}
+
+.photo {
+  position: relative;
+  grid-column: 1 / -1;
+  block-size: 30rem;
+  margin: 0 0 spacing('09');
+  overflow: hidden;
+  background-color: token('layer-01');
+  animation: unveil duration('slow-02') motion('standard', 'expressive') 150ms both;
+
+  @include breakpoint-up('lg') {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    inline-size: 40%;
+    block-size: auto;
+    margin: 0;
+  }
+}
+
+.portrait {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  margin-inline: auto;
+  inline-size: auto;
+  block-size: 90%;
+  max-inline-size: none;
+}
+
+@keyframes rise {
+  from { transform: translateY(105%); }
+}
+
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(spacing('05')); }
+}
+
+@keyframes unveil {
+  from { clip-path: inset(100% 0 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}

@@ -10,6 +10,10 @@
     "design:board": "sass --load-path=src/styles --no-source-map design/design-system/board.scss design/design-system/board.css"
   },
   "dependencies": {
+    "@carbon/icons-react": "^11.93.0",
+    "@emotion/cache": "^11.14.0",
+    "@emotion/react": "^11.14.0",
+    "@emotion/styled": "^11.14.1",
     "@heroicons/react": "^2.2.0",
     "@types/nodemailer": "^8.0.2",
     "next": "^16.5.0",
@@ -18,14 +22,12 @@
     "react-dom": "^19.3.1"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4.3.5",
     "@types/node": "^26.6.11",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "eslint": "^10.16.0",
     "eslint-config-next": "^16.5.0",
     "sass": "^1.108.2",
-    "tailwindcss": "^4.3.5",
     "typescript": "~6.0.3"
   }
 }

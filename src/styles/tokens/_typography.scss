@@ -104,9 +104,11 @@ $_properties: (font-size, font-weight, line-height, letter-spacing);
   }
 }
 
+// The app loads Plex with next/font, which exposes each family as
+// --font-plex-<name>; without it (design board) the Plex name is used.
 @mixin font-family-properties {
   @each $name, $stack in $font-families {
-    --cds-font-#{$name}: #{meta.inspect($stack)};
+    --cds-font-#{$name}: var(--font-plex-#{$name}, #{meta.inspect(list.nth($stack, 1))}), #{meta.inspect($stack)};
   }
 }
 

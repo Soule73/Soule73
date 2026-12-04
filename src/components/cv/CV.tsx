@@ -5,7 +5,9 @@ import usePDFExport from '@/hooks/usePDFExport'
 import profileImage from '@/assets/sds.png'
 import { cvData, cvLabels } from '@/data/cvData'
 import './CV.css'
-import Link from 'next/link'
+import { Download } from '@carbon/icons-react'
+import ButtonLink from '@/components/ui/Button/ButtonLink'
+import styles from './CVPage.module.scss'
 import Image from 'next/image'
 
 const CV = () => {
@@ -26,36 +28,21 @@ const CV = () => {
     }
 
     return (
-        <div className="min-h-screen bg-gray-50 dark:bg-gray-900 pt-24 pb-12 overflow-hidden">
-            <div className="max-w-6xl mx-auto px-4">
-                {/* Header Section */}
-                <div className="text-center mb-12">
-                    <h1 className="text-5xl lg:text-6xl font-black gradient-text mb-4">
-                        Curriculum Vitae
-                    </h1>
-                    <p className="text-xl lg:text-2xl text-gray-600 dark:text-gray-300 mb-2 max-w-3xl mx-auto leading-relaxed">
-                        <span className="gradient-text font-semibold">Frontend Engineer @ Opensee</span> - React · TypeScript · Testing Automation
-                    </p>
-                    <p className="text-base text-gray-500 dark:text-gray-400 mb-8 max-w-2xl mx-auto">
-                        Spécialisé en testing automation (Playwright, Vitest) · Fintech SaaS · Paris
-                    </p>
-                    <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-                        <button
-                            onClick={handlePDFExport}
-                            className="group relative inline-flex cursor-pointer items-center gap-2 px-8 py-4 rounded-2xl font-bold text-white overflow-hidden hover-lift transition-all duration-300"
-                        >
-                            <span className="relative z-10">{cvLabels.buttons.exportPDF}</span>
-                            <div className="absolute inset-0 bg-gradient-to-r from-indigo-500 to-purple-600" />
+        <div className={styles.page}>
+            <div className={styles.grid}>
+                <header className={styles.head}>
+                    <h1 className={styles.title}>Curriculum Vitae</h1>
+                    <p className={styles.lead}>{cvData.personalInfo.title}, React, TypeScript et automatisation des tests.</p>
+                    <div className={styles.actions}>
+                        <button type="button" className={styles.primary} onClick={handlePDFExport}>
+                            {cvLabels.buttons.exportPDF}
+                            <Download size={16} aria-hidden="true" />
                         </button>
-                        <Link
-                            href="/"
-                            className="inline-flex items-center gap-2 glass dark:glass-dark px-8 py-4 rounded-2xl font-bold text-gray-700 dark:text-gray-200 hover:text-indigo-500 dark:hover:text-indigo-400 hover-lift transition-all duration-300"
-                        >
-                            Portfolio
-                        </Link>
+                        <ButtonLink kind="tertiary" href="/">Retour au portfolio</ButtonLink>
                     </div>
-                </div>
-
+                </header>
+            </div>
+            <div className={styles.document}>
                 {/* CV Document */}
                 <div className="cv-document-container">
                     <div className="cv-document" ref={cvRef}>

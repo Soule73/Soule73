@@ -1,18 +1,19 @@
-'use client'
+import Career from '@/components/home/Career/Career'
+import Contact from '@/components/home/Contact/Contact'
+import Expertise from '@/components/home/Expertise/Expertise'
+import Hero from '@/components/home/Hero/Hero'
+import Method from '@/components/home/Method/Method'
+import Projects from '@/components/home/Projects/Projects'
 
-import Hero from '@/components/Hero'
-import About from '@/components/About'
-import Projects from '@/components/Projects'
-import Skills from '@/components/Skills'
-import Contact from '@/components/Contact'
-
+// The home page reads as a story: who, path, method, work, skills, contact.
 export default function Home() {
   return (
     <>
       <Hero />
-      <About />
-      <Skills />
+      <Career />
+      <Method />
       <Projects />
+      <Expertise />
       <Contact />
     </>
   )

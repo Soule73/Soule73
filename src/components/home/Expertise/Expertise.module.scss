@@ -1,0 +1,67 @@
+@use 'tokens' as *;
+
+.split {
+  display: grid;
+  row-gap: spacing('10');
+
+  @include breakpoint-up('lg') {
+    grid-template-columns: 1fr 1fr;
+    column-gap: spacing('12');
+  }
+}
+
+.heading {
+  margin: 0 0 spacing('06');
+  @include type-style('heading-03');
+}
+
+.skills {
+  margin: 0;
+}
+
+// Row with a Carbon selection bar on hover.
+.skill {
+  display: grid;
+  gap: spacing('02');
+  padding: spacing('05') spacing('05') spacing('05') spacing('04');
+  border-block-start: 1px solid token('border-subtle-01');
+  box-shadow: inset 0 0 0 token('link-primary');
+  transition:
+    background-color duration('fast-02') motion('standard', 'productive'),
+    box-shadow duration('fast-02') motion('standard', 'productive');
+
+  &:hover {
+    background-color: token('layer-hover-01');
+    box-shadow: inset 3px 0 0 token('link-primary');
+  }
+
+  @include breakpoint-up('md') {
+    grid-template-columns: 10rem 1fr;
+    gap: spacing('05');
+  }
+
+  dt {
+    color: token('text-secondary');
+    @include type-style('body-01');
+  }
+
+  dd {
+    margin: 0;
+  }
+}
+
+.degree {
+  padding-block: spacing('05');
+  border-block-start: 1px solid token('border-subtle-01');
+
+  h4 {
+    margin: 0 0 spacing('02');
+    @include type-style('heading-02');
+  }
+
+  p {
+    margin: 0;
+    color: token('text-secondary');
+    @include type-style('body-01');
+  }
+}

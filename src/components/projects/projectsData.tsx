@@ -1,10 +1,4 @@
-import {
-    GlobeAltIcon,
-    DevicePhoneMobileIcon,
-    ChartBarIcon,
-    CodeBracketIcon
-} from '@heroicons/react/24/outline'
-import type { Project, Category } from './types'
+import type { Project } from './types'
 import { githubIcon, playStoreIcon, webIcon } from '../svg'
 
 import dataviseImage from '../../assets/images/datavise-preview.jpeg'
@@ -16,6 +10,9 @@ export const projects: Project[] = [
     {
         id: 1,
         title: 'HudHud Shipping - Plateforme de Livraison Internationale',
+        name: 'HudHud Shipping',
+        kind: 'Mobile et web',
+        stack: ['Flutter', 'Spring Boot', 'React'],
         description: 'Mission freelance complète - Développement de deux applications mobiles Flutter avec API REST Spring Boot et application web admin pour une agence de livraison internationale.',
         image: hudhudImage,
         technologies: ['Flutter', 'Dart', 'Spring Boot', 'React', 'Tailwind CSS'],
@@ -60,6 +57,9 @@ export const projects: Project[] = [
     {
         id: 4,
         title: 'SumLogic - Puzzle Mathématique Innovant',
+        name: 'SumLogic',
+        kind: 'Multiplateforme',
+        stack: ['Flutter', 'Firebase', 'PWA'],
         description: 'Jeu de puzzle propriétaire combinant Sudoku classique et Killer Sudoku avec des mécaniques de sommes uniques. Disponible sur Android, Web, Windows, macOS et Linux. Multilingue, responsive, et doté d\'un système de défis quotidiens, médailles et statistiques avancées.',
         image: sumlogicImage,
         technologies: ['Flutter', 'Dart', 'Android', 'iOS', 'Firebase', 'PWA', 'Windows', 'macOS', 'Linux'],
@@ -107,6 +107,9 @@ export const projects: Project[] = [
     {
         id: 2,
         title: 'Data Vise - Tableau de Bord d\'Analyse SaaS',
+        name: 'Data Vise',
+        kind: 'Tableau de bord SaaS',
+        stack: ['React', 'TypeScript', 'Elasticsearch'],
         description: 'Plateforme moderne de visualisation de données transformant les données brutes en insights actionnables. Dashboard responsive avec drag & drop et graphiques interactifs.',
         image: dataviseImage,
         technologies: ['React', 'TypeScript', 'Node.js', 'Express', 'Chart.js', 'Tailwind CSS', 'Elasticsearch'],
@@ -146,6 +149,9 @@ export const projects: Project[] = [
     {
         id: 3,
         title: 'APSJ.org - Site Web Association',
+        name: 'APSJ.org',
+        kind: 'Site web associatif',
+        stack: ['WordPress', 'MySQL', 'SEO'],
         description: 'Développement complet du site web associatif avec WordPress et Elementor. Site moderne et responsive pour l\'Association de Promotion de la Santé des Jeunes, hébergé sur Hostinger.',
         image: apsjImage,
         technologies: ['WordPress', 'Elementor', 'MySQL', 'Hostinger', 'SEO'],
@@ -176,30 +182,3 @@ export const projects: Project[] = [
     }
 ]
 
-export const getCategories = (projects: Project[]): Category[] => [
-    {
-        name: 'Tous',
-        icon: <GlobeAltIcon className="w-5 h-5" />,
-        count: projects.length
-    },
-    {
-        name: 'Mobile & Web',
-        icon: <DevicePhoneMobileIcon className="w-5 h-5" />,
-        count: projects.filter(p => p.category === 'Mobile & Web').length
-    },
-    {
-        name: 'Multi-Platform',
-        icon: <DevicePhoneMobileIcon className="w-5 h-5" />,
-        count: projects.filter(p => p.category === 'Multi-Platform').length
-    },
-    {
-        name: 'Dashboard',
-        icon: <ChartBarIcon className="w-5 h-5" />,
-        count: projects.filter(p => p.category === 'Dashboard').length
-    },
-    {
-        name: 'Web',
-        icon: <CodeBracketIcon className="w-5 h-5" />,
-        count: projects.filter(p => p.category === 'Web').length
-    }
-]

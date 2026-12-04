@@ -28,6 +28,12 @@ export interface ProjectUrl {
 export interface Project {
     id: number
     title: string
+    /** Short name, used in the projects index. */
+    name: string
+    /** Kind of product, shown under the name in the index. */
+    kind: string
+    /** Main technologies, shown as tags in the index. */
+    stack: string[]
     description: string
     image: StaticImageData,
     technologies: string[]
@@ -46,8 +52,3 @@ export interface Project {
     githubUrl?: string
 }
 
-export interface Category {
-    name: string
-    icon: ReactElement
-    count: number
-}
