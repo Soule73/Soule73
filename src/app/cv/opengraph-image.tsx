@@ -72,8 +72,10 @@ export default async function Image() {
                         border: '5px solid #3b82f6',
                         boxShadow: '0 0 40px rgba(59,130,246,0.4)',
                     }}>
+                        {/* eslint-disable-next-line @next/next/no-img-element -- next/image is not supported in ImageResponse */}
                         <img
                             src={photoSrc}
+                            alt=""
                             style={{ width: '100%', height: '100%', objectFit: 'cover' }}
                         />
                     </div>

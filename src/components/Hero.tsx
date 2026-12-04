@@ -25,7 +25,8 @@ const Hero = () => {
     const heroRef = useRef<HTMLElement>(null)
 
     useEffect(() => {
-        setIsVisible(true)
+        const frame = requestAnimationFrame(() => setIsVisible(true))
+        return () => cancelAnimationFrame(frame)
     }, [])
 
     // Reveal terminal lines one by one

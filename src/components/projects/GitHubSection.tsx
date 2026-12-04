@@ -178,7 +178,7 @@ const GitHubSection = () => {
                                     rel="noopener noreferrer"
                                     className="text-xs text-indigo-500 dark:text-indigo-400 hover:underline mt-2"
                                 >
-                                    Voir l'activité complète
+                                    Voir l&apos;activité complète
                                 </a>
                             </div>
                         </div>

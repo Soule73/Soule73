@@ -54,12 +54,12 @@ const Header = ({ isDark, toggleTheme }: HeaderProps) => {
                 }
             `}>
                 {/* Logo / Nom */}
-                <a
+                <Link
                     href="/#home"
                     className="mr-2 px-3 py-1.5 font-black text-sm gradient-text whitespace-nowrap tracking-tight"
                 >
                     SS
-                </a>
+                </Link>
 
                 <div className="w-px h-4 bg-gray-300 dark:bg-gray-600 mx-1" />
 
@@ -121,9 +121,9 @@ const Header = ({ isDark, toggleTheme }: HeaderProps) => {
                     }
                 `}>
                     {/* Logo mobile */}
-                    <a href="/#home" className="font-black text-sm gradient-text tracking-tight">
+                    <Link href="/#home" className="font-black text-sm gradient-text tracking-tight">
                         Soulé Soumaré
-                    </a>
+                    </Link>
 
                     <div className="flex items-center gap-2">
                         <button

@@ -1,4 +1,4 @@
-import { BeakerIcon, BoltIcon, CodeBracketIcon, CogIcon, ComputerDesktopIcon, DevicePhoneMobileIcon, LinkIcon, MagnifyingGlassIcon, RocketLaunchIcon, ServerIcon, WrenchScrewdriverIcon, ShieldCheckIcon } from "@heroicons/react/24/outline"
+import { BoltIcon, CodeBracketIcon, CogIcon, ComputerDesktopIcon, DevicePhoneMobileIcon, LinkIcon, MagnifyingGlassIcon, RocketLaunchIcon, ServerIcon, WrenchScrewdriverIcon, ShieldCheckIcon } from "@heroicons/react/24/outline"
 import React from "react"
 import { personal } from "../lib/personal"
 
