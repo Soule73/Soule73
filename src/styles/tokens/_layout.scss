@@ -1,0 +1,54 @@
+// Carbon 2x grid (@carbon/layout v11.64): breakpoints, columns, margins.
+// "Wide" gutter: 2rem (each column has 1rem of padding on each side).
+
+@use 'sass:map';
+@use 'sass:math';
+
+$breakpoints: (
+  'sm': (width: 20rem, columns: 4, margin: 0),        // 320px
+  'md': (width: 42rem, columns: 8, margin: 1rem),     // 672px
+  'lg': (width: 66rem, columns: 16, margin: 1rem),    // 1056px
+  'xlg': (width: 82rem, columns: 16, margin: 1rem),   // 1312px
+  'max': (width: 99rem, columns: 16, margin: 1.5rem), // 1584px
+);
+
+$grid-gutter: 2rem;
+$grid-max-width: 99rem;
+$header-height: 3rem; // 48px, UI shell Carbon
+
+@function breakpoint-width($name) {
+  @return map.get(map.get($breakpoints, $name), width);
+}
+
+// From this breakpoint up (mobile first).
+@mixin breakpoint-up($name) {
+  @media (min-width: breakpoint-width($name)) {
+    @content;
+  }
+}
+
+// Strictly below this breakpoint.
+@mixin breakpoint-down($name) {
+  @media (max-width: calc(#{breakpoint-width($name)} - 0.02px)) {
+    @content;
+  }
+}
+
+// Grid container: 4 / 8 / 16 columns, Carbon margin + half gutter.
+@mixin grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  column-gap: $grid-gutter;
+  max-width: $grid-max-width;
+  margin-inline: auto;
+  padding-inline: calc($grid-gutter / 2);
+
+  @each $name, $bp in $breakpoints {
+    @if $name != 'sm' {
+      @include breakpoint-up($name) {
+        grid-template-columns: repeat(map.get($bp, columns), minmax(0, 1fr));
+        padding-inline: calc(#{map.get($bp, margin)} + #{math.div($grid-gutter, 2)});
+      }
+    }
+  }
+}

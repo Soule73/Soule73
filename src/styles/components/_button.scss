@@ -1,0 +1,75 @@
+// Carbon button: 48px tall, square corners, icon aligned to the end.
+// Variants in use: primary (one main action per view) and tertiary.
+
+@use '../tokens' as *;
+
+@mixin button-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: spacing('10');
+  min-block-size: 3rem;
+  margin: 0;
+  padding: calc(#{spacing('04')} + 1px) calc(#{spacing('05')} - 1px);
+  border: 1px solid transparent;
+  border-radius: 0;
+  @include font-family('sans');
+  @include type-style('body-compact-01');
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color duration('fast-02') motion('standard', 'productive'),
+    border-color duration('fast-02') motion('standard', 'productive'),
+    color duration('fast-02') motion('standard', 'productive');
+
+  &:hover {
+    text-decoration: none;
+  }
+
+  &:focus-visible {
+    outline: 2px solid token('focus');
+    outline-offset: -2px;
+  }
+
+  svg {
+    flex: none;
+    fill: currentColor;
+  }
+}
+
+@mixin button-primary {
+  @include button-base;
+  background-color: token('button-primary');
+  color: token('text-on-color');
+
+  &:hover {
+    background-color: token('button-primary-hover');
+    color: token('text-on-color');
+  }
+
+  &:active {
+    background-color: token('button-primary-active');
+  }
+
+  &:focus-visible {
+    box-shadow: inset 0 0 0 1px token('focus'), inset 0 0 0 3px token('background');
+  }
+}
+
+@mixin button-tertiary {
+  @include button-base;
+  background-color: transparent;
+  border-color: token('button-tertiary');
+  color: token('button-tertiary');
+
+  &:hover {
+    background-color: token('button-tertiary-hover');
+    border-color: token('button-tertiary-hover');
+    color: token('background');
+  }
+
+  &:active {
+    background-color: token('button-tertiary-active');
+  }
+}

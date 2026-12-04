@@ -1,0 +1,19 @@
+// Carbon link: link-primary color, underline on hover, visible focus.
+
+@use '../tokens' as *;
+
+@mixin link {
+  color: token('link-primary');
+  text-decoration: none;
+  transition: color duration('fast-02') motion('standard', 'productive');
+
+  &:hover {
+    color: token('link-primary-hover');
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: 1px solid token('focus');
+    outline-offset: 1px;
+  }
+}
