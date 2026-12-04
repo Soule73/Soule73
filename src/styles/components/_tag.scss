@@ -1,0 +1,24 @@
+// Carbon tag (gray, read-only): technologies of a project or a skill group.
+
+@use '../tokens' as *;
+
+@mixin tag {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 1.5rem;
+  padding-inline: spacing('03');
+  border-radius: 1rem;
+  background-color: token('tag-background-gray');
+  color: token('tag-color-gray');
+  @include type-style('label-01');
+  white-space: nowrap;
+}
+
+@mixin tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: spacing('03');
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}

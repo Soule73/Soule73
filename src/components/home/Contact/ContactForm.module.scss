@@ -1,0 +1,58 @@
+@use 'tokens' as *;
+@use 'components' as *;
+
+.form {
+  display: grid;
+  gap: spacing('06');
+}
+
+.label {
+  @include field-label;
+}
+
+.input {
+  @include field;
+}
+
+.textarea {
+  @include textarea;
+}
+
+.error {
+  @include field-error;
+}
+
+.honeypot {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.submit {
+  @include button-primary;
+  justify-self: start;
+
+  &:disabled {
+    cursor: wait;
+  }
+}
+
+// Result of the last submission (Carbon inline notification, low contrast).
+.notice {
+  margin: 0;
+  padding: spacing('04') spacing('05');
+  border-inline-start: 3px solid;
+  background-color: token('layer-01');
+  @include type-style('body-01');
+}
+
+.success {
+  border-color: token('support-success');
+}
+
+.failure {
+  border-color: token('support-error');
+}

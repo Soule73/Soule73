@@ -1,0 +1,21 @@
+@use 'tokens' as *;
+
+.footer {
+  padding-block: spacing('07');
+  border-block-start: 1px solid token('border-subtle-01');
+  color: token('text-helper');
+  @include type-style('body-01');
+
+  @include print {
+    display: none;
+  }
+}
+
+.grid {
+  @include grid;
+}
+
+.copy {
+  grid-column: 1 / -1;
+  margin: 0;
+}

@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette C2 · Portrait en récit</title>
+<link rel="stylesheet" href="carbon-tokens.css">
+<style>
+  :root { --duration-slow-02: 700ms; }
+
+  /* ── Header + story progress ──────────────────────────── */
+  .shell { position: sticky; top: 0; z-index: 10; background: var(--background); border-bottom: 1px solid var(--border-subtle); }
+  .shell .grid { height: 48px; align-items: center; }
+  .shell__name { grid-column: 1 / 5; color: var(--text-primary); font-family: var(--font-serif); font-size: 16px; }
+  .shell__name:hover { color: var(--text-primary); text-decoration: none; }
+  .shell nav { grid-column: 5 / 17; display: flex; justify-content: flex-end; height: 100%; }
+  .shell nav a { position: relative; display: flex; align-items: center; height: 100%; padding: 0 var(--spacing-05); color: var(--text-secondary); font-size: 14px; transition: color var(--duration-fast-02) var(--ease-productive); }
+  .shell nav a::after { content: ''; position: absolute; left: var(--spacing-05); right: var(--spacing-05); bottom: 0; height: 3px; background: var(--link-primary); transform: scaleX(0); transition: transform var(--duration-moderate-02) var(--ease-productive); }
+  .shell nav a:hover { background: var(--layer-hover-01); color: var(--text-primary); text-decoration: none; }
+  .shell nav a.is-current { color: var(--text-primary); }
+  .shell nav a.is-current::after { transform: scaleX(1); }
+  .progress { position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: var(--link-primary); transform-origin: left; transform: scaleX(var(--read, 0)); }
+
+  /* ── Hero ──────────────────────────────────────────────── */
+  .hero { padding: var(--spacing-11) 0 var(--spacing-12); }
+  .hero .grid { align-items: end; }
+  .hero__text { grid-column: 1 / 10; padding-bottom: var(--spacing-05); }
+  .status { display: inline-flex; align-items: center; gap: var(--spacing-03); color: var(--text-secondary); margin: 0 0 var(--spacing-07); }
+  .status::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--support-success); }
+  .hero h1 { margin: 0 0 var(--spacing-07); font-family: var(--font-serif); font-weight: 300; }
+  .hero h1 .line { display: block; overflow: hidden; padding-bottom: 0.08em; }
+  .hero h1 .line > span { display: block; }
+  .hero__role { margin: 0 0 var(--spacing-05); }
+  .hero__intro { margin: 0 0 var(--spacing-09); color: var(--text-secondary); max-width: 58ch; }
+  .hero__actions { display: flex; gap: var(--spacing-01); }
+
+  .hero__photo { grid-column: 11 / 17; position: relative; margin: 0; padding: var(--spacing-05); }
+  .hero__photo-tile { background: var(--layer-01); aspect-ratio: 1; display: flex; align-items: flex-end; justify-content: center; overflow: hidden; }
+  .hero__photo-tile img { width: 88%; }
+  .crop { position: absolute; width: 32px; height: 32px; overflow: visible; pointer-events: none; }
+  .crop--tl { top: 0; left: 0; } .crop--tr { top: 0; right: 0; }
+  .crop--br { bottom: 0; right: 0; } .crop--bl { bottom: 0; left: 0; }
+  .crop path { fill: none; stroke: var(--text-primary); stroke-width: 1.5; stroke-dasharray: 1; stroke-dashoffset: 0; }
+
+  /* Opening sequence (the single orchestrated moment) */
+  .js .hero h1 .line > span { transform: translateY(105%); }
+  .js .hero__reveal { opacity: 0; transform: translateY(16px); }
+  .js .hero__photo-tile { clip-path: inset(100% 0 0 0); }
+  .js .crop path { stroke-dashoffset: 1; }
+  .loaded .hero h1 .line > span { transform: none; transition: transform var(--duration-slow-02) var(--ease-expressive); }
+  .loaded .hero h1 .line:nth-child(2) > span { transition-delay: 90ms; }
+  .loaded .hero__reveal { opacity: 1; transform: none; transition: opacity var(--duration-slow-01) var(--ease-productive), transform var(--duration-slow-01) var(--ease-productive); }
+  .loaded .hero__reveal:nth-of-type(2) { transition-delay: 300ms; }
+  .loaded .hero__reveal:nth-of-type(3) { transition-delay: 380ms; }
+  .loaded .hero__actions.hero__reveal { transition-delay: 460ms; }
+  .loaded .status.hero__reveal { transition-delay: 0ms; }
+  .loaded .hero__photo-tile { clip-path: inset(0 0 0 0); transition: clip-path var(--duration-slow-02) var(--ease-expressive) 150ms; }
+  .loaded .crop path { stroke-dashoffset: 0; transition: stroke-dashoffset var(--duration-slow-02) var(--ease-expressive) 650ms; }
+
+  /* ── Chapters ──────────────────────────────────────────── */
+  .section { padding: var(--spacing-12) 0; }
+  .section--layer { background: var(--layer-01); }
+  .chapter__head { grid-column: 1 / 13; margin: 0 0 var(--spacing-10); }
+  .chapter__head h2 { margin: 0 0 var(--spacing-05); font-family: var(--font-serif); font-weight: 300; }
+  .chapter__head p { margin: 0; color: var(--text-secondary); max-width: 60ch; }
+
+  /* Career: the line draws itself on scroll */
+  .timeline { grid-column: 1 / 13; list-style: none; margin: 0; padding: 0; position: relative; --p: 0; }
+  .timeline__track, .timeline__fill { position: absolute; left: calc(200px + var(--spacing-09)); top: 10px; bottom: 0; width: 1px; }
+  .timeline__track { background: var(--border-subtle); }
+  .timeline__fill { background: var(--text-primary); transform-origin: top; transform: scaleY(var(--p)); }
+  .step { display: grid; grid-template-columns: 200px 1fr; column-gap: var(--spacing-09); padding-bottom: var(--spacing-09); position: relative; }
+  .step__period { color: var(--text-helper); margin: 0; padding-top: 4px; transition: color var(--duration-moderate-02) var(--ease-productive); }
+  .step__body { padding-left: var(--spacing-07); position: relative; }
+  .step__body::before { content: ''; position: absolute; left: -4px; top: 10px; width: 9px; height: 9px; background: var(--layer-01); border: 1px solid var(--border-strong); transition: background var(--duration-moderate-02) var(--ease-productive), border-color var(--duration-moderate-02) var(--ease-productive); }
+  .step h3 { margin: 0 0 var(--spacing-02); }
+  .step__org { margin: 0 0 var(--spacing-04); color: var(--text-secondary); }
+  .step ul { margin: 0; padding-left: var(--spacing-05); color: var(--text-secondary); max-width: 68ch; }
+  .step li + li { margin-top: var(--spacing-02); }
+  .js .step__body > * { opacity: 0.35; transition: opacity var(--duration-moderate-02) var(--ease-productive); }
+  .step.is-reached .step__body > * { opacity: 1; }
+  .step.is-reached .step__body::before { background: var(--link-primary); border-color: var(--link-primary); }
+  .step.is-reached .step__period { color: var(--text-primary); }
+
+  /* Method: vector pipeline */
+  .pipeline { grid-column: 1 / 17; --p: 0; }
+  .pipeline__stages { position: relative; display: grid; grid-template-columns: repeat(5, 1fr); list-style: none; margin: 0; padding: 0; }
+  .pipeline__line { position: absolute; left: 10%; width: 80%; top: 31px; height: 2px; overflow: visible; }
+  .pipeline__line line { stroke-width: 2; }
+  .pipeline__line .track { stroke: var(--border-subtle); }
+  .pipeline__line .fill { stroke: var(--link-primary); stroke-dasharray: 1000; stroke-dashoffset: calc(1000 - 1000 * var(--p)); }
+  .stage { display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .stage button {
+    all: unset; box-sizing: border-box; cursor: pointer; position: relative;
+    display: grid; place-items: center; width: 64px; height: 64px;
+    background: var(--background); border: 1px solid var(--border-strong); color: var(--text-secondary);
+    transition: background var(--duration-moderate-02) var(--ease-productive), color var(--duration-moderate-02) var(--ease-productive), border-color var(--duration-moderate-02) var(--ease-productive), transform var(--duration-fast-02) var(--ease-productive);
+  }
+  .stage button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+  .stage button:hover { transform: translateY(-2px); }
+  .stage.is-reached button { background: var(--link-primary); border-color: var(--link-primary); color: var(--white); }
+  .stage.is-selected button { box-shadow: 0 0 0 4px var(--background), 0 0 0 5px var(--link-primary); }
+  .stage__name { margin: var(--spacing-05) 0 var(--spacing-02); }
+  .stage__tools { color: var(--text-helper); margin: 0; }
+  .pipeline__detail { margin-top: var(--spacing-09); padding: var(--spacing-06) var(--spacing-07); background: var(--layer-01); border-left: 3px solid var(--link-primary); min-height: 112px; }
+  .pipeline__detail h3 { margin: 0 0 var(--spacing-03); }
+  .pipeline__detail p { margin: 0; color: var(--text-secondary); max-width: 72ch; }
+  .pipeline__detail.is-swapping > * { opacity: 0; transform: translateY(4px); }
+  .pipeline__detail > * { transition: opacity var(--duration-fast-02) var(--ease-productive), transform var(--duration-fast-02) var(--ease-productive); }
+
+  /* Projects */
+  .featured { grid-column: 1 / 17; display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); column-gap: var(--grid-gutter); margin-bottom: var(--spacing-09); color: var(--text-primary); }
+  .featured:hover { text-decoration: none; color: var(--text-primary); }
+  .media { overflow: hidden; background: var(--layer-01); }
+  .media img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; transition: transform var(--duration-slow-01) var(--ease-productive); }
+  a:hover .media img { transform: scale(1.04); }
+  .js .media { clip-path: inset(0 0 100% 0); }
+  .media.is-in { clip-path: inset(0 0 0 0); transition: clip-path var(--duration-slow-02) var(--ease-expressive); }
+  .featured .media { grid-column: 1 / 10; }
+  .featured__body { grid-column: 10 / 17; align-self: center; }
+  .featured h3 { margin: 0 0 var(--spacing-04); font-family: var(--font-serif); font-weight: 300; }
+  .featured p { color: var(--text-secondary); margin: 0 0 var(--spacing-06); }
+  .go { display: inline-flex; align-items: center; gap: var(--spacing-03); color: var(--link-primary); margin-top: var(--spacing-06); }
+  .go svg { transition: transform var(--duration-moderate-02) var(--ease-productive); }
+  a:hover .go svg { transform: translateX(4px); }
+  .cards { grid-column: 1 / 17; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--grid-gutter); }
+  .card { color: var(--text-primary); }
+  .card:hover { text-decoration: none; color: var(--text-primary); }
+  .card .media { margin-bottom: var(--spacing-05); }
+  .card h3 { margin: 0 0 var(--spacing-03); }
+  .card:hover h3 { color: var(--link-primary); }
+  .card p { margin: 0 0 var(--spacing-05); color: var(--text-secondary); }
+  .tags { display: flex; flex-wrap: wrap; gap: var(--spacing-03); }
+
+  /* Skills and education */
+  .split { grid-column: 1 / 17; display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--spacing-12); }
+  .split h3 { margin: 0 0 var(--spacing-06); }
+  .split dl { margin: 0; }
+  .skill-row { display: grid; grid-template-columns: 160px 1fr; gap: var(--spacing-05); padding: var(--spacing-05) var(--spacing-05) var(--spacing-05) var(--spacing-04); border-top: 1px solid var(--border-subtle); box-shadow: inset 0 0 0 var(--link-primary); transition: background var(--duration-fast-02) var(--ease-productive), box-shadow var(--duration-fast-02) var(--ease-productive); }
+  .skill-row:hover { background: var(--layer-hover-01); box-shadow: inset 3px 0 0 var(--link-primary); }
+  .skill-row dt { color: var(--text-secondary); }
+  .skill-row dd { margin: 0; }
+  .degree { padding: var(--spacing-05) 0; border-top: 1px solid var(--border-subtle); }
+  .degree h4 { margin: 0 0 var(--spacing-02); }
+  .degree p { margin: 0; color: var(--text-secondary); }
+
+  /* Contact */
+  .contact__text { grid-column: 1 / 7; }
+  .contact__text p { color: var(--text-secondary); margin: 0 0 var(--spacing-07); max-width: 40ch; }
+  .contact__text ul { list-style: none; margin: 0; padding: 0; }
+  .contact__text li { padding: var(--spacing-03) 0; }
+  form { grid-column: 9 / 17; display: grid; gap: var(--spacing-06); }
+  label { display: block; color: var(--text-secondary); margin-bottom: var(--spacing-03); }
+  input, textarea { width: 100%; font: 400 14px/18px var(--font-sans); letter-spacing: 0.16px; color: var(--text-primary); background: var(--layer-01); border: 0; border-bottom: 1px solid var(--border-strong); padding: 11px var(--spacing-05); min-height: 40px; }
+  textarea { min-height: 128px; resize: vertical; }
+  input:focus, textarea:focus { outline: 2px solid var(--focus); outline-offset: -2px; }
+  form .btn { justify-self: start; }
+
+  footer { border-top: 1px solid var(--border-subtle); padding: var(--spacing-07) 0; color: var(--text-helper); }
+  footer .grid > * { grid-column: 1 / 17; margin: 0; }
+
+  /* ── Responsive ────────────────────────────────────────── */
+  @media (max-width: 1055px) {
+    .hero__text, .hero__photo, .timeline, .chapter__head, .featured, .cards, .split, .contact__text, form, .shell nav, .pipeline { grid-column: 1 / -1; }
+    .shell__name { grid-column: 1 / 3; } .shell nav { grid-column: 3 / -1; }
+    .hero__photo { max-width: 480px; margin-top: var(--spacing-09); }
+    .featured { grid-template-columns: 1fr; row-gap: var(--spacing-06); }
+    .featured .media, .featured__body { grid-column: 1 / -1; }
+    .split { grid-template-columns: 1fr; row-gap: var(--spacing-10); }
+    form { margin-top: var(--spacing-09); }
+  }
+  @media (max-width: 671px) {
+    .shell nav a:not(:last-child) { display: none; }
+    .cards { grid-template-columns: 1fr; row-gap: var(--spacing-09); }
+    .step { grid-template-columns: 1fr; row-gap: var(--spacing-03); }
+    .timeline__track, .timeline__fill { left: 0; }
+    .step__period { padding-left: var(--spacing-07); }
+    .hero__actions { flex-direction: column; }
+    /* Vertical pipeline on mobile */
+    .pipeline__stages { grid-template-columns: 1fr; row-gap: var(--spacing-07); }
+    .pipeline__line { display: none; }
+    .stage { flex-direction: row; text-align: left; gap: var(--spacing-05); }
+    .stage__name { margin: 0; }
+    .skill-row { grid-template-columns: 1fr; gap: var(--spacing-02); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .js .hero h1 .line > span, .js .hero__reveal { transform: none; opacity: 1; }
+    .js .hero__photo-tile, .js .media { clip-path: none; }
+    .js .crop path { stroke-dashoffset: 0; }
+    .js .step__body > * { opacity: 1; }
+  }
+</style>
+</head>
+<body class="theme-g10">
+<script>document.documentElement.classList.add('js')</script>
+
+<header class="shell">
+  <div class="grid">
+    <a class="shell__name" href="#">Soulé Soumaré</a>
+    <nav aria-label="Navigation principale">
+      <a href="#parcours">Parcours</a>
+      <a href="#methode">Méthode</a>
+      <a href="#projets">Projets</a>
+      <a href="#competences">Compétences</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+  <div class="progress" aria-hidden="true"></div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="grid">
+      <div class="hero__text">
+        <p class="status body-01 hero__reveal">En poste chez Opensee</p>
+        <h1 class="fluid-display-04"><span class="line"><span>Soulé</span></span><span class="line"><span>Soumaré</span></span></h1>
+        <p class="hero__role heading-04 hero__reveal">Frontend Engineer, spécialisé en React, TypeScript et automatisation des tests.</p>
+        <p class="hero__intro body-02 hero__reveal">Je développe les interfaces d'une plateforme SaaS de la finance à Paris, et je construis les tests unitaires, d'intégration et E2E qui les gardent fiables d'une version à l'autre.</p>
+        <div class="hero__actions hero__reveal">
+          <a class="btn btn--primary" href="#">Télécharger le CV
+            <svg width="16" height="16" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M26 15l-1.41-1.41L17 21.17V2h-2v19.17l-7.59-7.58L6 15l10 10 10-10zM26 24v4H6v-4H4v4a2 2 0 002 2h20a2 2 0 002-2v-4z"/></svg>
+          </a>
+          <a class="btn btn--tertiary" href="#contact">Me contacter</a>
+        </div>
+      </div>
+      <figure class="hero__photo">
+        <div class="hero__photo-tile"><img src="../../src/assets/sds.png" alt="Portrait de Soulé Soumaré"></div>
+        <svg class="crop crop--tl" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M1 32 V1 H32"/></svg>
+        <svg class="crop crop--tr" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M0 1 H31 V32"/></svg>
+        <svg class="crop crop--br" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M31 0 V31 H0"/></svg>
+        <svg class="crop crop--bl" viewBox="0 0 32 32" aria-hidden="true"><path pathLength="1" d="M32 31 H1 V0"/></svg>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section section--layer" id="parcours">
+    <div class="grid">
+      <header class="chapter__head">
+        <h2 class="fluid-heading-06">Parcours</h2>
+        <p class="body-02">Des réseaux à Nouakchott jusqu'au frontend d'une plateforme financière à Paris.</p>
+      </header>
+      <ol class="timeline" data-progress>
+        <li class="timeline__track" aria-hidden="true"></li>
+        <li class="timeline__fill" aria-hidden="true"></li>
+        <li class="step">
+          <p class="step__period body-01">2021 – 2024</p>
+          <div class="step__body"><h3 class="heading-03">Licence Réseaux et Télécommunications</h3><p class="step__org body-01">IUP, Nouakchott</p></div>
+        </li>
+        <li class="step">
+          <p class="step__period body-01">2024 – 2026</p>
+          <div class="step__body"><h3 class="heading-03">Master Expert IT, Développement et Big Data</h3><p class="step__org body-01">École IRIS, Paris</p></div>
+        </li>
+        <li class="step">
+          <p class="step__period body-01">03/2025 – 08/2025</p>
+          <div class="step__body">
+            <h3 class="heading-03">Développeur mobile et API, freelance</h3>
+            <p class="step__org body-01">HudHud Shipping, à distance</p>
+            <ul class="body-02"><li>Deux applications Flutter, client et livreur</li><li>Publication sur Google Play et l'App Store</li></ul>
+          </div>
+        </li>
+        <li class="step">
+          <p class="step__period body-01">11/2025 – 06/2026</p>
+          <div class="step__body">
+            <h3 class="heading-03">Frontend Engineer (Testing &amp; Quality), stage</h3>
+            <p class="step__org body-01">Opensee, Puteaux</p>
+            <ul class="body-02"><li>Réécriture des tests unitaires React après la migration depuis Angular</li><li>Réactivation des pipelines CI/CD GitLab</li><li>Contribution à la console Settings centralisée</li></ul>
+          </div>
+        </li>
+        <li class="step">
+          <p class="step__period body-01">06/2026 – présent</p>
+          <div class="step__body">
+            <h3 class="heading-03">Frontend Engineer, CDI</h3>
+            <p class="step__org body-01">Opensee, Puteaux</p>
+            <ul class="body-02"><li>Fonctionnalités React/TypeScript sur les produits Opensee</li><li>Couverture de tests Vitest et Playwright, frontend et API NestJS</li><li>Collaboration avec les équipes backend, DevOps, analytics et IA</li></ul>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="section" id="methode">
+    <div class="grid">
+      <header class="chapter__head">
+        <h2 class="fluid-heading-06">Méthode</h2>
+        <p class="body-02">Chaque fonctionnalité passe par les mêmes étapes avant d'arriver en production. Survolez une étape pour voir ce qui s'y passe.</p>
+      </header>
+      <div class="pipeline" data-progress>
+        <ol class="pipeline__stages">
+          <svg class="pipeline__line" viewBox="0 0 1000 2" preserveAspectRatio="none" aria-hidden="true">
+            <line class="track" x1="0" y1="1" x2="1000" y2="1" vector-effect="non-scaling-stroke"/>
+            <line class="fill" x1="0" y1="1" x2="1000" y2="1" vector-effect="non-scaling-stroke" pathLength="1000"/>
+          </svg>
+          <li class="stage" data-title="Code" data-text="Composants React et TypeScript pour les produits Opensee, pensés dès le départ pour être testables.">
+            <button type="button" aria-label="Code"><svg width="24" height="24" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M31 16l-7 7-1.41-1.41L28.17 16l-5.58-5.59L24 9l7 7zM1 16l7-7 1.41 1.41L3.83 16l5.58 5.59L8 23l-7-7zM12.42 25.48l5.24-19.06 1.93.53-5.24 19.06z"/></svg></button>
+            <div><p class="stage__name heading-02">Code</p><p class="stage__tools body-01">React, TypeScript</p></div>
+          </li>
+          <li class="stage" data-title="Tests unitaires" data-text="Chaque composant est vérifié isolément avec Vitest et React Testing Library, comme lors de la réécriture des tests après la migration depuis Angular.">
+            <button type="button" aria-label="Tests unitaires"><svg width="24" height="24" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M14 21.5l-5-4.96L10.59 15 14 18.35 21.41 11 23 12.58l-9 8.92z"/><path d="M26 4H6a2 2 0 00-2 2v20a2 2 0 002 2h20a2 2 0 002-2V6a2 2 0 00-2-2zm0 22H6V6h20z"/></svg></button>
+            <div><p class="stage__name heading-02">Tests unitaires</p><p class="stage__tools body-01">Vitest, RTL</p></div>
+          </li>
+          <li class="stage" data-title="Tests d'intégration" data-text="L'API NestJS est testée de bout en bout côté serveur avec Supertest, pour que le frontend s'appuie sur un contrat stable.">
+            <button type="button" aria-label="Tests d'intégration"><svg width="24" height="24" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M8 12a4 4 0 114-4 4 4 0 01-4 4zm0-6a2 2 0 102 2 2 2 0 00-2-2zM24 28a4 4 0 114-4 4 4 0 01-4 4zm0-6a2 2 0 102 2 2 2 0 00-2-2z"/><path d="M11 7h8a4 4 0 014 4v9h-2v-9a2 2 0 00-2-2h-8z"/></svg></button>
+            <div><p class="stage__name heading-02">Intégration</p><p class="stage__tools body-01">Supertest, NestJS</p></div>
+          </li>
+          <li class="stage" data-title="Tests de bout en bout" data-text="Les parcours utilisateurs sont rejoués dans un vrai navigateur avec Playwright, y compris sur une application d'IA agentique.">
+            <button type="button" aria-label="Tests de bout en bout"><svg width="24" height="24" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M28 4H4a2 2 0 00-2 2v20a2 2 0 002 2h24a2 2 0 002-2V6a2 2 0 00-2-2zm0 2v4H4V6zM4 26V12h24v14z"/></svg></button>
+            <div><p class="stage__name heading-02">Bout en bout</p><p class="stage__tools body-01">Playwright</p></div>
+          </li>
+          <li class="stage" data-title="Production" data-text="Les pipelines GitLab CI/CD exécutent l'ensemble des tests avant chaque déploiement.">
+            <button type="button" aria-label="Production"><svg width="24" height="24" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M6 18l1.41 1.41L15 11.83V30h2V11.83l7.59 7.58L26 18 16 8 6 18zM6 8V4h20v4h2V4a2 2 0 00-2-2H6a2 2 0 00-2 2v4z"/></svg></button>
+            <div><p class="stage__name heading-02">Production</p><p class="stage__tools body-01">GitLab CI/CD</p></div>
+          </li>
+        </ol>
+        <div class="pipeline__detail" aria-live="polite">
+          <h3 class="heading-03">Code</h3>
+          <p class="body-02">Composants React et TypeScript pour les produits Opensee, pensés dès le départ pour être testables.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--layer" id="projets">
+    <div class="grid">
+      <header class="chapter__head">
+        <h2 class="fluid-heading-06">Projets</h2>
+        <p class="body-02">Des applications publiées et utilisées, du mobile au tableau de bord.</p>
+      </header>
+      <a class="featured" href="#">
+        <div class="media"><img src="../../src/assets/images/hudhud-preview.png" alt=""></div>
+        <div class="featured__body">
+          <h3 class="heading-05">HudHud Shipping</h3>
+          <p class="body-02">Deux applications mobiles Flutter, une API REST Spring Boot et une console d'administration React pour une agence de livraison internationale. Publiées sur Google Play et l'App Store.</p>
+          <div class="tags"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Spring Boot</span><span class="tag">React</span></div>
+          <span class="go body-02">Voir le projet <svg width="16" height="16" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M18 6l-1.43 1.393L24.15 15H4v2h20.15l-7.58 7.573L18 26l10-10L18 6z"/></svg></span>
+        </div>
+      </a>
+      <div class="cards">
+        <a class="card" href="#"><div class="media"><img src="../../src/assets/images/sumlogic-preview.png" alt=""></div><h3 class="heading-03">SumLogic</h3><p class="body-01">Puzzle mathématique multiplateforme avec défis quotidiens.</p><div class="tags"><span class="tag">Flutter</span><span class="tag">Firebase</span></div></a>
+        <a class="card" href="#"><div class="media"><img src="../../src/assets/images/datavise-preview.jpeg" alt=""></div><h3 class="heading-03">Data Vise</h3><p class="body-01">Tableaux de bord de données en glisser-déposer.</p><div class="tags"><span class="tag">React</span><span class="tag">Elasticsearch</span></div></a>
+        <a class="card" href="#"><div class="media"><img src="../../src/assets/images/apsj-preview.jpg" alt=""></div><h3 class="heading-03">APSJ.org</h3><p class="body-01">Site associatif, référencement et administration.</p><div class="tags"><span class="tag">WordPress</span><span class="tag">SEO</span></div></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="competences">
+    <div class="grid">
+      <header class="chapter__head"><h2 class="fluid-heading-06">Compétences et formation</h2></header>
+      <div class="split">
+        <div>
+          <h3 class="heading-03">Compétences</h3>
+          <dl>
+            <div class="skill-row"><dt class="body-01">Testing</dt><dd class="body-02">Playwright, Vitest, Jest, React Testing Library, Supertest</dd></div>
+            <div class="skill-row"><dt class="body-01">Frontend</dt><dd class="body-02">React, TypeScript, JavaScript, HTML, CSS</dd></div>
+            <div class="skill-row"><dt class="body-01">Backend</dt><dd class="body-02">Node.js, NestJS, Express.js, Spring Boot</dd></div>
+            <div class="skill-row"><dt class="body-01">Outillage</dt><dd class="body-02">GitLab CI/CD, Docker, Git, PostgreSQL</dd></div>
+            <div class="skill-row"><dt class="body-01">Langues</dt><dd class="body-02">Français, anglais</dd></div>
+          </dl>
+        </div>
+        <div>
+          <h3 class="heading-03">Formation</h3>
+          <div class="degree"><h4 class="heading-02">Master Expert IT, Développement et Big Data</h4><p class="body-01">École IRIS, Paris, 2024 – 2026</p></div>
+          <div class="degree"><h4 class="heading-02">Licence Réseaux et Télécommunications</h4><p class="body-01">IUP, Nouakchott, 2021 – 2024</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--layer" id="contact">
+    <div class="grid">
+      <header class="chapter__head"><h2 class="fluid-heading-06">Contact</h2></header>
+      <div class="contact__text">
+        <p class="body-02">Une question, un projet ou une opportunité : laissez un message, il arrive directement dans ma boîte mail.</p>
+        <ul class="body-02"><li><a href="#">LinkedIn</a></li><li><a href="#">GitHub</a></li><li><a href="#">sourtoumo@gmail.com</a></li></ul>
+      </div>
+      <form onsubmit="return false">
+        <div><label class="label-01" for="name">Nom</label><input id="name" autocomplete="name"></div>
+        <div><label class="label-01" for="email">E-mail</label><input id="email" type="email" autocomplete="email"></div>
+        <div><label class="label-01" for="msg">Message</label><textarea id="msg"></textarea></div>
+        <button class="btn btn--primary" type="submit">Envoyer le message
+          <svg width="16" height="16" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M27.71 4.29a1 1 0 00-1.05-.23l-22 8a1 1 0 000 1.87l9.6 3.84 3.84 9.6a1 1 0 00.92.63 1 1 0 00.92-.66l8-22a1 1 0 00-.23-1.05zM19 24.2l-2.79-7L21 12.41 19.59 11l-4.83 4.83L7.8 13 25.33 6.67z"/></svg>
+        </button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="body-01"><div class="grid"><p>© 2026 Soulé Soumaré</p></div></footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const root = document.documentElement;
+
+  // Opening sequence
+  requestAnimationFrame(() => requestAnimationFrame(() => root.classList.add('loaded')));
+
+  // Reveal project images
+  const io = new IntersectionObserver((entries) => entries.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+  }), { rootMargin: '0px 0px -15% 0px' });
+  document.querySelectorAll('.media').forEach((m) => io.observe(m));
+
+  // Pipeline: detail on hover / focus
+  const detail = document.querySelector('.pipeline__detail');
+  const stages = [...document.querySelectorAll('.stage')];
+  const select = (stage) => {
+    if (stage.classList.contains('is-selected')) return;
+    stages.forEach((s) => s.classList.toggle('is-selected', s === stage));
+    detail.classList.add('is-swapping');
+    setTimeout(() => {
+      detail.querySelector('h3').textContent = stage.dataset.title;
+      detail.querySelector('p').textContent = stage.dataset.text;
+      detail.classList.remove('is-swapping');
+    }, 110);
+  };
+  stages.forEach((s) => {
+    s.addEventListener('mouseenter', () => select(s));
+    s.querySelector('button').addEventListener('focus', () => select(s));
+    s.querySelector('button').addEventListener('click', () => select(s));
+  });
+  stages[0].classList.add('is-selected');
+
+  // Scroll-linked progress
+  const timeline = document.querySelector('.timeline');
+  const steps = [...timeline.querySelectorAll('.step')];
+  const pipeline = document.querySelector('.pipeline');
+  const progressBar = document.querySelector('.progress');
+  const links = [...document.querySelectorAll('.shell nav a')];
+  const sections = links.map((a) => document.querySelector(a.getAttribute('href')));
+  const clamp = (v) => Math.min(1, Math.max(0, v));
+
+  const update = () => {
+    const vh = innerHeight;
+    const max = root.scrollHeight - vh;
+    progressBar.style.setProperty('--read', max > 0 ? scrollY / max : 0);
+
+    // Career line: fills as the reading point (60% of the viewport) crosses it
+    const tr = timeline.getBoundingClientRect();
+    const tp = reduce ? 1 : clamp((vh * 0.6 - tr.top) / tr.height);
+    timeline.style.setProperty('--p', tp);
+    steps.forEach((s) => s.classList.toggle('is-reached', reduce || s.getBoundingClientRect().top + 12 < vh * 0.6));
+
+    // Pipeline: the connector draws while the section crosses the viewport
+    const pr = pipeline.getBoundingClientRect();
+    const pp = reduce ? 1 : clamp((vh * 0.85 - pr.top) / (vh * 0.5));
+    pipeline.style.setProperty('--p', pp);
+    stages.forEach((s, i) => s.classList.toggle('is-reached', pp >= i / (stages.length - 1) - 0.001));
+
+    // Current chapter in the navigation
+    let current = -1;
+    sections.forEach((sec, i) => { if (sec.getBoundingClientRect().top < vh * 0.4) current = i; });
+    links.forEach((a, i) => a.classList.toggle('is-current', i === current));
+  };
+
+  let ticking = false;
+  addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(() => { update(); ticking = false; }); }
+  }, { passive: true });
+  addEventListener('resize', update);
+  update();
+})();
+</script>
+</body>
+</html>

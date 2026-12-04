@@ -1,0 +1,379 @@
+// Design system reference board. Built with `npm run design:board`.
+// It adds no values of its own: everything comes from tokens and components.
+
+@use 'design-system';
+@use 'tokens' as *;
+@use 'components' as *;
+
+// The raw palette is exposed for documentation only.
+:root {
+  @each $name, $value in $palette {
+    --palette-#{$name}: #{$value};
+  }
+}
+
+.grid {
+  @include grid;
+}
+
+.shell {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 10;
+  background-color: token('background');
+  border-block-end: 1px solid token('border-subtle-01');
+
+  .grid {
+    min-block-size: $header-height;
+    align-items: center;
+  }
+
+  &__title {
+    grid-column: 1 / -1;
+    margin: 0;
+    @include type-style('heading-compact-01');
+
+    @include breakpoint-up('lg') {
+      grid-column: 1 / 9;
+    }
+  }
+
+  &__actions {
+    display: none;
+
+    @include breakpoint-up('lg') {
+      display: flex;
+      grid-column: 9 / -1;
+      justify-content: flex-end;
+    }
+  }
+}
+
+.intro {
+  padding-block: spacing('12') spacing('10');
+
+  h1 {
+    grid-column: 1 / -1;
+    margin: 0 0 spacing('06');
+    @include font-family('serif');
+    @include type-style('fluid-display-04');
+  }
+
+  p {
+    grid-column: 1 / -1;
+    max-inline-size: 64ch;
+    margin: 0;
+    color: token('text-secondary');
+
+    @include breakpoint-up('lg') {
+      grid-column: 1 / 11;
+    }
+  }
+}
+
+.chapter {
+  padding-block: spacing('10') spacing('12');
+  border-block-start: 1px solid token('border-subtle-01');
+
+  &__head {
+    grid-column: 1 / -1;
+    margin-block-end: spacing('09');
+
+    h2 {
+      margin: 0 0 spacing('04');
+      @include font-family('serif');
+      @include type-style('fluid-heading-05');
+    }
+
+    p {
+      max-inline-size: 64ch;
+      margin: 0;
+      color: token('text-secondary');
+    }
+  }
+
+  &__body {
+    grid-column: 1 / -1;
+  }
+}
+
+.rules {
+  display: grid;
+  gap: spacing('07');
+
+  @include breakpoint-up('md') {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include breakpoint-up('lg') {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  h3 {
+    margin: 0 0 spacing('03');
+    padding-block-start: spacing('05');
+    border-block-start: 1px solid token('text-primary');
+    @include type-style('heading-02');
+  }
+
+  p {
+    margin: 0;
+    color: token('text-secondary');
+    @include type-style('body-01');
+  }
+}
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(10rem, 1fr));
+  gap: spacing('01');
+}
+
+.swatch {
+  background-color: token('layer-01');
+
+  &__chip {
+    block-size: spacing('11');
+    border-block-end: 1px solid token('border-subtle-01');
+  }
+
+  &__meta {
+    display: grid;
+    gap: spacing('01');
+    padding: spacing('04') spacing('04') spacing('05');
+  }
+
+  &__name {
+    @include type-style('heading-compact-01');
+  }
+
+  &__value {
+    color: token('text-helper');
+    @include font-family('mono');
+    @include type-style('code-01');
+  }
+}
+
+.themes {
+  display: grid;
+  gap: spacing('07');
+
+  @include breakpoint-up('lg') {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.theme-panel {
+  padding: spacing('06');
+  background-color: token('background');
+  color: token('text-primary');
+  border: 1px solid token('border-subtle-01');
+
+  h3 {
+    margin: 0 0 spacing('05');
+    @include type-style('heading-03');
+  }
+
+  .swatches {
+    grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+  }
+}
+
+.specimens {
+  border-block-start: 1px solid token('border-subtle-01');
+}
+
+.specimen {
+  display: grid;
+  gap: spacing('03') spacing('07');
+  padding-block: spacing('06');
+  border-block-end: 1px solid token('border-subtle-01');
+
+  @include breakpoint-up('lg') {
+    grid-template-columns: 14rem 1fr;
+    align-items: baseline;
+  }
+
+  &__meta {
+    display: grid;
+    gap: spacing('01');
+  }
+
+  &__name {
+    @include type-style('heading-compact-01');
+  }
+
+  &__value {
+    color: token('text-helper');
+    @include font-family('mono');
+    @include type-style('code-01');
+  }
+
+  &__sample {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+.spacing-scale {
+  display: grid;
+  gap: spacing('03');
+}
+
+.spacing-row {
+  display: grid;
+  grid-template-columns: 6rem 5rem 1fr;
+  align-items: center;
+  gap: spacing('05');
+  @include type-style('body-compact-01');
+
+  span:nth-child(2) {
+    color: token('text-helper');
+    @include font-family('mono');
+    @include type-style('code-01');
+  }
+
+  i {
+    display: block;
+    block-size: spacing('05');
+    background-color: token('link-primary');
+  }
+}
+
+.grid-demo {
+  @include grid;
+  padding-inline: 0;
+
+  span {
+    block-size: spacing('11');
+    background-color: token('layer-01');
+    border-inline: 1px solid token('border-subtle-01');
+  }
+}
+
+.motion {
+  display: grid;
+  gap: spacing('07');
+
+  @include breakpoint-up('lg') {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  h3 {
+    margin: 0 0 spacing('05');
+    @include type-style('heading-03');
+  }
+}
+
+.motion-track {
+  position: relative;
+  block-size: spacing('09');
+  margin-block-end: spacing('05');
+  background-color: token('layer-01');
+
+  &__dot {
+    transition: transform var(--demo-duration) var(--demo-ease);
+    position: absolute;
+    inset-block-start: spacing('04');
+    inset-inline-start: spacing('04');
+    inline-size: spacing('06');
+    block-size: spacing('06');
+    background-color: token('link-primary');
+  }
+
+  &__label {
+    position: absolute;
+    inset-inline-end: spacing('04');
+    inset-block-start: 50%;
+    transform: translateY(-50%);
+    color: token('text-secondary');
+    @include type-style('label-01');
+  }
+}
+
+.motion-demo:hover .motion-track__dot,
+.motion-demo:focus-within .motion-track__dot {
+  transform: translateX(calc(100cqi - #{spacing('06')} - 2 * #{spacing('04')}));
+}
+
+.motion-demo .motion-track {
+  container-type: inline-size;
+}
+
+.components {
+  display: grid;
+  gap: spacing('07');
+
+  @include breakpoint-up('lg') {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.component-panel {
+  display: grid;
+  align-content: start;
+  gap: spacing('06');
+  padding: spacing('07');
+  background-color: token('background');
+  color: token('text-primary');
+  border: 1px solid token('border-subtle-01');
+
+  h3 {
+    margin: 0;
+    @include type-style('heading-03');
+  }
+
+  h4 {
+    margin: 0 0 spacing('03');
+    color: token('text-secondary');
+    @include type-style('label-01');
+  }
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: spacing('01');
+}
+
+.button--primary {
+  @include button-primary;
+}
+
+.button--tertiary {
+  @include button-tertiary;
+}
+
+.tags {
+  @include tag-list;
+}
+
+.tag {
+  @include tag;
+}
+
+.link {
+  @include link;
+}
+
+.field-label {
+  @include field-label;
+}
+
+.field {
+  @include field;
+}
+
+.textarea {
+  @include textarea;
+}
+
+.field-error {
+  @include field-error;
+}
+
+.theme-toggle {
+  @include button-tertiary;
+  min-block-size: 2rem;
+  padding-block: spacing('02');
+}

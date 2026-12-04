@@ -1,0 +1,45 @@
+// Carbon UI shell header: 48px, sticky, name on the left, chapters on the right.
+
+@use 'tokens' as *;
+
+.shell {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 10;
+  border-block-end: 1px solid token('border-subtle-01');
+  background-color: token('background');
+
+  @include print {
+    display: none;
+  }
+}
+
+.grid {
+  @include grid;
+  block-size: $header-height;
+  align-items: center;
+}
+
+.name {
+  grid-column: 1 / 3;
+  color: token('text-primary');
+  @include font-family('serif');
+  @include type-style('body-02');
+  text-decoration: none;
+  white-space: nowrap;
+
+  @include breakpoint-up('lg') {
+    grid-column: 1 / 5;
+  }
+}
+
+.actions {
+  display: flex;
+  grid-column: 3 / -1;
+  justify-content: flex-end;
+  block-size: 100%;
+
+  @include breakpoint-up('lg') {
+    grid-column: 5 / -1;
+  }
+}

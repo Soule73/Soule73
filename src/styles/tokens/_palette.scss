@@ -1,0 +1,51 @@
+// Official portfolio palette.
+// Subset of the IBM palette (@carbon/colors v11.63): only these colors are
+// allowed. Never write a color outside this map; components go through the
+// semantic tokens of _themes.scss.
+
+@use 'sass:map';
+
+$palette: (
+  'white': #ffffff,
+  'black': #000000,
+
+  // Neutrals
+  'gray-10': #f4f4f4,
+  'gray-20': #e0e0e0,
+  'gray-30': #c6c6c6,
+  'gray-40': #a8a8a8,
+  'gray-50': #8d8d8d,
+  'gray-60': #6f6f6f,
+  'gray-70': #525252,
+  'gray-80': #393939,
+  'gray-90': #262626,
+  'gray-100': #161616,
+
+  // Neutral hover states
+  'gray-10-hover': #e8e8e8,
+  'gray-20-hover': #d1d1d1,
+  'gray-80-hover': #474747,
+  'gray-90-hover': #333333,
+  'gray-100-hover': #292929,
+
+  // Action (single accent color: IBM blue)
+  'blue-40': #78a9ff,
+  'blue-50': #4589ff,
+  'blue-60': #0f62fe,
+  'blue-60-hover': #0050e6,
+  'blue-70': #0043ce,
+  'blue-80': #002d9c,
+
+  // Status
+  'green-40': #42be65,
+  'green-50': #24a148,
+  'red-50': #fa4d56,
+  'red-60': #da1e28,
+);
+
+@function color($name) {
+  @if not map.has-key($palette, $name) {
+    @error "Color `#{$name}` is not in the official palette.";
+  }
+  @return map.get($palette, $name);
+}

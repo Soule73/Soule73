@@ -1,0 +1,9 @@
+@use 'components' as *;
+
+.list {
+  @include tag-list;
+}
+
+.tag {
+  @include tag;
+}

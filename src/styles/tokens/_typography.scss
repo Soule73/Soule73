@@ -1,0 +1,127 @@
+// Carbon typography (@carbon/type v11.72).
+// Families: IBM Plex Sans (UI, text), IBM Plex Serif (story headings),
+// IBM Plex Mono (code only).
+// "fluid-*" tokens interpolate the size between two breakpoints, like the
+// Carbon fluid-type mixin: calc(size + delta * ((100vw - bp) / width)).
+
+@use 'sass:map';
+@use 'sass:math';
+@use 'sass:list';
+@use 'sass:meta';
+@use 'layout';
+
+$font-families: (
+  'sans': ('IBM Plex Sans', system-ui, -apple-system, BlinkMacSystemFont, '.SFNSText-Regular', sans-serif),
+  'serif': ('IBM Plex Serif', system-ui, -apple-system, BlinkMacSystemFont, '.SFNSText-Regular', serif),
+  'mono': ('IBM Plex Mono', system-ui, -apple-system, BlinkMacSystemFont, '.SFNSText-Regular', monospace),
+);
+
+$font-weights: (
+  'light': 300,
+  'regular': 400,
+  'semibold': 600,
+);
+
+// Tokens used by the portfolio (exact @carbon/type values).
+$type-styles: (
+  'label-01': (font-size: 0.75rem, font-weight: 400, line-height: 1.33333, letter-spacing: 0.32px),
+  'helper-text-01': (font-size: 0.75rem, font-weight: 400, line-height: 1.33333, letter-spacing: 0.32px),
+  'body-compact-01': (font-size: 0.875rem, font-weight: 400, line-height: 1.28572, letter-spacing: 0.16px),
+  'body-01': (font-size: 0.875rem, font-weight: 400, line-height: 1.42857, letter-spacing: 0.16px),
+  'body-compact-02': (font-size: 1rem, font-weight: 400, line-height: 1.375, letter-spacing: 0),
+  'body-02': (font-size: 1rem, font-weight: 400, line-height: 1.5, letter-spacing: 0),
+  'code-01': (font-size: 0.75rem, font-weight: 400, line-height: 1.33333, letter-spacing: 0.32px),
+  'heading-compact-01': (font-size: 0.875rem, font-weight: 600, line-height: 1.28572, letter-spacing: 0.16px),
+  'heading-02': (font-size: 1rem, font-weight: 600, line-height: 1.5, letter-spacing: 0),
+  'heading-03': (font-size: 1.25rem, font-weight: 400, line-height: 1.4, letter-spacing: 0),
+  'heading-04': (font-size: 1.75rem, font-weight: 400, line-height: 1.28572, letter-spacing: 0),
+  'heading-05': (font-size: 2rem, font-weight: 400, line-height: 1.25, letter-spacing: 0),
+  'fluid-heading-05': (
+    font-size: 2rem, font-weight: 400, line-height: 1.25, letter-spacing: 0,
+    breakpoints: (
+      'md': (font-size: 2.25rem, font-weight: 300, line-height: 1.22),
+      'lg': (font-size: 2.625rem, line-height: 1.19),
+      'xlg': (font-size: 3rem, line-height: 1.17),
+      'max': (font-size: 3.75rem),
+    ),
+  ),
+  'fluid-display-04': (
+    font-size: 2.625rem, font-weight: 300, line-height: 1.19, letter-spacing: 0,
+    breakpoints: (
+      'md': (font-size: 4.25rem, line-height: 1.15),
+      'lg': (font-size: 5.75rem, line-height: 1.11, letter-spacing: -0.64px),
+      'xlg': (font-size: 7.625rem, line-height: 1.07, letter-spacing: -0.64px),
+      'max': (font-size: 9.75rem, line-height: 1.05, letter-spacing: -0.96px),
+    ),
+  ),
+);
+
+$_properties: (font-size, font-weight, line-height, letter-spacing);
+
+@function _px($rem) {
+  @return math.div($rem, 1rem) * 16;
+}
+
+// CSS custom properties of each type style: --cds-<token>-<property>.
+// Fluid token sizes are interpolated between consecutive breakpoints.
+@mixin type-properties {
+  @each $name, $style in $type-styles {
+    @each $prop in $_properties {
+      --cds-#{$name}-#{$prop}: #{map.get($style, $prop)};
+    }
+  }
+
+  @each $name, $style in $type-styles {
+    $steps: map.get($style, breakpoints);
+    @if $steps {
+      $bp-names: map.keys(layout.$breakpoints);
+      $current: $style;
+      @for $i from 1 through list.length($bp-names) {
+        $bp: list.nth($bp-names, $i);
+        $current: map.merge($current, map.get($steps, $bp) or ());
+        $next-size: null;
+        $next-bp: null;
+        @if $i < list.length($bp-names) {
+          $next-bp: list.nth($bp-names, $i + 1);
+          $next-size: map.get(map.merge($current, map.get($steps, $next-bp) or ()), font-size);
+        }
+        $size: map.get($current, font-size);
+        $from: layout.breakpoint-width($bp);
+
+        @media (min-width: $from) {
+          @if $next-size and $next-size != $size {
+            $span: _px(layout.breakpoint-width($next-bp) - $from);
+            --cds-#{$name}-font-size: calc(#{$size} + #{_px($next-size - $size)} * ((100vw - #{$from}) / #{$span}));
+          } @else {
+            --cds-#{$name}-font-size: #{$size};
+          }
+          @each $prop in (font-weight, line-height, letter-spacing) {
+            --cds-#{$name}-#{$prop}: #{map.get($current, $prop)};
+          }
+        }
+      }
+    }
+  }
+}
+
+// The app loads Plex with next/font, which exposes each family as
+// --font-plex-<name>; without it (design board) the Plex name is used.
+@mixin font-family-properties {
+  @each $name, $stack in $font-families {
+    --cds-font-#{$name}: var(--font-plex-#{$name}, #{meta.inspect(list.nth($stack, 1))}), #{meta.inspect($stack)};
+  }
+}
+
+// Applies a type style: @include type-style('body-02');
+@mixin type-style($name) {
+  @if not map.has-key($type-styles, $name) {
+    @error "Unknown type style `#{$name}`.";
+  }
+  @each $prop in $_properties {
+    #{$prop}: var(--cds-#{$name}-#{$prop});
+  }
+}
+
+@mixin font-family($name) {
+  font-family: var(--cds-font-#{$name});
+}

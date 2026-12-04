@@ -1,0 +1,52 @@
+// Carbon fields (text input, textarea): field-01 background, bottom border,
+// label-01 label above, helper-text-01 error message below.
+
+@use '../tokens' as *;
+
+@mixin field-label {
+  display: block;
+  margin-block-end: spacing('03');
+  color: token('text-secondary');
+  @include type-style('label-01');
+}
+
+@mixin field {
+  inline-size: 100%;
+  min-block-size: 2.5rem;
+  padding: 0 spacing('05');
+  border: 0;
+  border-block-end: 1px solid token('border-strong-01');
+  border-radius: 0;
+  background-color: token('field-01');
+  color: token('text-primary');
+  @include font-family('sans');
+  @include type-style('body-compact-01');
+  transition: outline-color duration('fast-01') motion('standard', 'productive');
+
+  &::placeholder {
+    color: token('text-placeholder');
+  }
+
+  &:focus {
+    outline: 2px solid token('focus');
+    outline-offset: -2px;
+  }
+
+  &[aria-invalid='true'] {
+    outline: 2px solid token('support-error');
+    outline-offset: -2px;
+  }
+}
+
+@mixin textarea {
+  @include field;
+  min-block-size: 8rem;
+  padding-block: spacing('04');
+  resize: vertical;
+}
+
+@mixin field-error {
+  margin-block-start: spacing('02');
+  color: token('text-error');
+  @include type-style('helper-text-01');
+}

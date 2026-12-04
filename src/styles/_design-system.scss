@@ -1,0 +1,64 @@
+// Global design system stylesheet: emits every token as a CSS custom property
+// plus the base typography. Include it once (root layout).
+// Default theme: g10. Dark theme: data-theme="g100" on <html>.
+
+@use 'tokens' as *;
+
+:root,
+[data-theme='g10'] {
+  @include theme($theme-g10);
+  color-scheme: light;
+}
+
+[data-theme='g100'] {
+  @include theme($theme-g100);
+  color-scheme: dark;
+}
+
+:root {
+  @include spacing-properties;
+  @include motion-properties;
+  @include font-family-properties;
+  @include type-properties;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  background-color: token('background');
+  color: token('text-primary');
+  @include font-family('sans');
+  @include type-style('body-02');
+}
+
+img,
+svg {
+  display: block;
+  max-inline-size: 100%;
+}
+
+:focus-visible {
+  outline: 2px solid token('focus');
+  outline-offset: -2px;
+}
+
+@include reduced-motion {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

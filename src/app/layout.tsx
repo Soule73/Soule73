@@ -1,13 +1,19 @@
-import type { Metadata } from "next";
-import { Inter } from "next/font/google";
-import "./globals.css";
-import { personal } from "../lib/personal";
+import type { Metadata, Viewport } from "next";
+import EmotionRegistry from "@/components/layout/EmotionRegistry";
+import Footer from "@/components/layout/Footer/Footer";
+import Header from "@/components/layout/Header/Header";
+import { fontVariables } from "@/lib/fonts";
+import { personal } from "@/lib/personal";
+import { themeBootScript } from "@/lib/theme";
+import "./globals.scss";
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
+// Browser UI color follows the Carbon background of each theme (gray-10, gray-100).
+export const viewport: Viewport = {
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f4f4f4" },
+    { media: "(prefers-color-scheme: dark)", color: "#161616" },
+  ],
+};
 
 export const metadata: Metadata = {
   title: {
@@ -99,7 +105,7 @@ export const metadata: Metadata = {
     },
   },
   verification: {
-    google: "votre-code-google-verification", // À remplacer par votre code
+    google: "votre-code-google-verification", // TODO: replace with the real verification code
   },
 };
 
@@ -148,22 +154,21 @@ export default function RootLayout({
   }
 
   return (
-    <html lang="fr">
+    <html lang="fr" className={fontVariables} suppressHydrationWarning>
       <head>
-        <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
-        <link rel="icon" type="image/png" sizes="16x16" href="/favicon.png" />
-        <link rel="apple-touch-icon" sizes="180x180" href="/favicon.png" />
-        <link rel="manifest" href="/site.webmanifest" />
-        <meta name="theme-color" content="#6366f1" />
+        {/* Applies the theme before the first paint, so it never flashes. */}
+        <script dangerouslySetInnerHTML={{ __html: themeBootScript }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body
-        className={`${inter.variable} font-sans antialiased`}
-      >
-        {children}
+      <body>
+        <EmotionRegistry>
+          <Header />
+          <main>{children}</main>
+          <Footer />
+        </EmotionRegistry>
       </body>
     </html>
   );

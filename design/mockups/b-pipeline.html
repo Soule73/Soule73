@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maquette B · Pipeline</title>
+<link rel="stylesheet" href="carbon-tokens.css">
+<style>
+  .shell { position: sticky; top: 0; z-index: 10; background: var(--background); border-bottom: 1px solid var(--border-subtle); }
+  .shell .grid { height: 48px; align-items: center; }
+  .shell__name { grid-column: 1 / 5; color: var(--text-primary); font-weight: 600; font-size: 14px; }
+  .shell__name:hover { color: var(--text-primary); text-decoration: none; }
+  .shell nav { grid-column: 5 / 17; display: flex; justify-content: flex-end; height: 100%; }
+  .shell nav a { display: flex; align-items: center; height: 100%; padding: 0 var(--spacing-05); color: var(--text-secondary); font-size: 14px; }
+  .shell nav a:hover { background: var(--layer-hover-01); color: var(--text-primary); text-decoration: none; }
+  .shell nav .shell__cta { background: var(--button-primary); color: var(--white); }
+  .shell nav .shell__cta:hover { background: var(--button-primary-hover); color: var(--white); }
+
+  /* Hero split 9/7 */
+  .hero { padding: var(--spacing-12) 0 var(--spacing-13); }
+  .hero .grid { align-items: end; }
+  .hero__text { grid-column: 1 / 10; }
+  .hero__who { color: var(--text-secondary); margin: 0 0 var(--spacing-06); }
+  .hero h1 { margin: 0 0 var(--spacing-07); }
+  .hero__intro { color: var(--text-secondary); max-width: 56ch; margin: 0 0 var(--spacing-09); }
+  .hero__actions { display: flex; gap: var(--spacing-01); }
+
+  .pipeline { grid-column: 11 / 17; background: var(--layer-01); border-top: 2px solid var(--support-success); }
+  .pipeline__head { display: flex; justify-content: space-between; padding: var(--spacing-05); border-bottom: 1px solid var(--border-subtle); font-family: var(--font-mono); }
+  .pipeline__head span:last-child { color: var(--support-success); }
+  .pipeline ol { list-style: none; margin: 0; padding: var(--spacing-03) 0; }
+  .stage { display: grid; grid-template-columns: 24px 1fr; column-gap: var(--spacing-04); padding: var(--spacing-04) var(--spacing-05); position: relative; }
+  .stage::before { /* vertical connector between steps */
+    content: ''; position: absolute; left: calc(var(--spacing-05) + 9px); top: 36px; bottom: -12px; width: 1px; background: var(--border-subtle);
+  }
+  .stage:last-child::before { display: none; }
+  .stage svg { color: var(--support-success); margin-top: 2px; }
+  .stage strong { display: block; font-weight: 400; color: var(--text-primary); }
+  .stage span { color: var(--text-helper); font-family: var(--font-mono); font-size: 12px; }
+
+  .section { padding: var(--spacing-12) 0; border-top: 1px solid var(--border-subtle); }
+  .section__head { grid-column: 1 / 17; margin: 0 0 var(--spacing-09); }
+  .section__content { grid-column: 1 / 17; }
+
+  /* Experience: Carbon data table */
+  table { width: 100%; border-collapse: collapse; text-align: left; }
+  th { background: var(--layer-01); color: var(--text-primary); font-weight: 600; font-size: 14px; padding: var(--spacing-05); }
+  td { padding: var(--spacing-05); border-bottom: 1px solid var(--border-subtle); vertical-align: top; color: var(--text-secondary); font-size: 14px; line-height: 20px; }
+  td:first-child { color: var(--text-primary); width: 30%; }
+  td:nth-child(2) { width: 18%; }
+  td:last-child { font-family: var(--font-mono); font-size: 12px; width: 16%; white-space: nowrap; }
+  td ul { margin: 0; padding-left: var(--spacing-05); }
+
+  /* Projects: image + text rows */
+  .project { display: grid; grid-template-columns: repeat(16, minmax(0, 1fr)); column-gap: var(--grid-gutter); padding: var(--spacing-07) 0; border-bottom: 1px solid var(--border-subtle); color: var(--text-primary); }
+  .project:first-child { padding-top: 0; }
+  .project:hover { text-decoration: none; color: var(--text-primary); }
+  .project:hover h3 { color: var(--link-primary); }
+  .project img { grid-column: 1 / 6; aspect-ratio: 16 / 10; object-fit: cover; width: 100%; }
+  .project__body { grid-column: 7 / 15; }
+  .project h3 { margin: 0 0 var(--spacing-03); transition: color var(--duration-fast-02) var(--ease-productive); }
+  .project__meta { color: var(--text-helper); margin: 0 0 var(--spacing-05); }
+  .project p { color: var(--text-secondary); margin: 0 0 var(--spacing-05); max-width: 64ch; }
+  .tags { display: flex; flex-wrap: wrap; gap: var(--spacing-03); }
+
+  .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--spacing-01); }
+  .skill-group { background: var(--layer-01); padding: var(--spacing-05) var(--spacing-05) var(--spacing-07); }
+  .skill-group h3 { margin: 0 0 var(--spacing-02); }
+  .skill-group p { margin: 0 0 var(--spacing-06); color: var(--text-helper); }
+
+  .contact .grid { align-items: end; }
+  .contact h2 { grid-column: 1 / 11; margin: 0; }
+  .contact__actions { grid-column: 11 / 17; display: flex; flex-direction: column; gap: var(--spacing-01); }
+  .contact__actions .btn { width: 100%; }
+
+  footer { border-top: 1px solid var(--border-subtle); padding: var(--spacing-07) 0; color: var(--text-helper); }
+  footer .grid > * { grid-column: 1 / 17; margin: 0; }
+
+  @media (max-width: 1055px) {
+    .hero__text, .pipeline, .contact h2, .contact__actions, .shell nav, .section__head, .section__content { grid-column: 1 / -1; }
+    .shell__name { grid-column: 1 / 3; } .shell nav { grid-column: 3 / -1; }
+    .pipeline { margin-top: var(--spacing-10); }
+    .contact__actions { margin-top: var(--spacing-07); }
+    .project img { grid-column: 1 / 7; } .project__body { grid-column: 8 / 17; }
+    .skills { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 671px) {
+    .shell nav a:not(.shell__cta) { display: none; }
+    .project { grid-template-columns: 1fr; row-gap: var(--spacing-05); }
+    .project img, .project__body { grid-column: 1 / -1; }
+    thead { display: none; }
+    tr, td { display: block; width: auto !important; }
+    td { border: 0; padding: var(--spacing-02) 0; }
+    tr { padding: var(--spacing-05) 0; border-bottom: 1px solid var(--border-subtle); }
+    .hero__actions { flex-direction: column; }
+  }
+</style>
+</head>
+<body class="theme-g100">
+
+<header class="shell">
+  <div class="grid">
+    <a class="shell__name" href="#">Soulé Soumaré</a>
+    <nav aria-label="Navigation principale">
+      <a href="#experience">Expérience</a>
+      <a href="#projets">Projets</a>
+      <a href="#competences">Compétences</a>
+      <a href="#">CV</a>
+      <a class="shell__cta" href="#contact">Me contacter</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="grid">
+      <div class="hero__text">
+        <p class="hero__who heading-03">Soulé Soumaré, Frontend Engineer chez Opensee</p>
+        <h1 class="fluid-display-04">J'écris le code, puis les tests qui le protègent.</h1>
+        <p class="hero__intro body-02">Interfaces React et TypeScript pour une plateforme SaaS de la finance, avec une couverture de tests unitaires, d'intégration et E2E branchée sur la CI.</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#projets">Voir les projets
+            <svg width="16" height="16" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M18 6l-1.43 1.393L24.15 15H4v2h20.15l-7.58 7.573L18 26l10-10L18 6z"/></svg>
+          </a>
+          <a class="btn btn--tertiary" href="#">Télécharger le CV
+            <svg width="16" height="16" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M26 15l-1.41-1.41L17 21.17V2h-2v19.17l-7.59-7.58L6 15l10 10 10-10zM26 24v4H6v-4H4v4a2 2 0 002 2h20a2 2 0 002-2v-4z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <figure class="pipeline" aria-label="Mon workflow de qualité">
+        <div class="pipeline__head label-01"><span>workflow qualité</span><span>succès</span></div>
+        <ol>
+          <li class="stage"><svg width="20" height="20" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 2a14 14 0 1014 14A14 14 0 0016 2zm-2 19.59l-5-5L10.59 15 14 18.41 21.41 11l1.596 1.586z"/></svg><div><strong class="body-01">Lint et typage</strong><span>ESLint, TypeScript</span></div></li>
+          <li class="stage"><svg width="20" height="20" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 2a14 14 0 1014 14A14 14 0 0016 2zm-2 19.59l-5-5L10.59 15 14 18.41 21.41 11l1.596 1.586z"/></svg><div><strong class="body-01">Tests unitaires</strong><span>Vitest, React Testing Library</span></div></li>
+          <li class="stage"><svg width="20" height="20" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 2a14 14 0 1014 14A14 14 0 0016 2zm-2 19.59l-5-5L10.59 15 14 18.41 21.41 11l1.596 1.586z"/></svg><div><strong class="body-01">Tests d'intégration</strong><span>Supertest, API NestJS</span></div></li>
+          <li class="stage"><svg width="20" height="20" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 2a14 14 0 1014 14A14 14 0 0016 2zm-2 19.59l-5-5L10.59 15 14 18.41 21.41 11l1.596 1.586z"/></svg><div><strong class="body-01">Tests de bout en bout</strong><span>Playwright</span></div></li>
+          <li class="stage"><svg width="20" height="20" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 2a14 14 0 1014 14A14 14 0 0016 2zm-2 19.59l-5-5L10.59 15 14 18.41 21.41 11l1.596 1.586z"/></svg><div><strong class="body-01">Intégration continue</strong><span>GitLab CI/CD</span></div></li>
+          <li class="stage"><svg width="20" height="20" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M16 2a14 14 0 1014 14A14 14 0 0016 2zm-2 19.59l-5-5L10.59 15 14 18.41 21.41 11l1.596 1.586z"/></svg><div><strong class="body-01">Mise en production</strong><span>main</span></div></li>
+        </ol>
+      </figure>
+    </div>
+  </section>
+
+  <section class="section" id="experience">
+    <div class="grid">
+      <h2 class="section__head fluid-heading-06">Expérience</h2>
+      <div class="section__content">
+        <table>
+          <thead><tr><th>Poste</th><th>Entreprise</th><th>Missions</th><th>Période</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>Frontend Engineer, CDI</td><td>Opensee, Puteaux</td>
+              <td><ul><li>Fonctionnalités React/TypeScript sur les produits Opensee</li><li>Couverture Vitest et Playwright, frontend et API NestJS</li><li>Travail avec les équipes backend, DevOps, analytics et IA</li></ul></td>
+              <td>06/2026 – présent</td>
+            </tr>
+            <tr>
+              <td>Frontend Engineer (Testing &amp; Quality), stage</td><td>Opensee, Puteaux</td>
+              <td><ul><li>Réécriture des tests unitaires React après la migration Angular</li><li>Tests Vitest, Supertest et Playwright sur une application d'IA agentique</li><li>Console Settings centralisée</li></ul></td>
+              <td>11/2025 – 06/2026</td>
+            </tr>
+            <tr>
+              <td>Développeur mobile et API, freelance</td><td>HudHud Shipping</td>
+              <td><ul><li>Deux applications Flutter, client et livreur</li><li>Publication sur Google Play et l'App Store</li></ul></td>
+              <td>03/2025 – 08/2025</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="projets">
+    <div class="grid">
+      <h2 class="section__head fluid-heading-06">Projets</h2>
+      <div class="section__content">
+        <a class="project" href="#">
+          <img src="../../src/assets/images/hudhud-preview.png" alt="">
+          <div class="project__body">
+            <h3 class="heading-04">HudHud Shipping</h3>
+            <p class="project__meta body-01">Mobile et web, en ligne</p>
+            <p class="body-02">Deux applications mobiles Flutter, une API Spring Boot et une console d'administration React pour une agence de livraison internationale.</p>
+            <div class="tags"><span class="tag">Flutter</span><span class="tag">Spring Boot</span><span class="tag">React</span></div>
+          </div>
+        </a>
+        <a class="project" href="#">
+          <img src="../../src/assets/images/sumlogic-preview.png" alt="">
+          <div class="project__body">
+            <h3 class="heading-04">SumLogic</h3>
+            <p class="project__meta body-01">Multiplateforme, en ligne</p>
+            <p class="body-02">Puzzle mathématique entre Sudoku et Killer Sudoku, avec défis quotidiens, médailles et statistiques.</p>
+            <div class="tags"><span class="tag">Flutter</span><span class="tag">Firebase</span><span class="tag">PWA</span></div>
+          </div>
+        </a>
+        <a class="project" href="#">
+          <img src="../../src/assets/images/datavise-preview.jpeg" alt="">
+          <div class="project__body">
+            <h3 class="heading-04">Data Vise</h3>
+            <p class="project__meta body-01">Tableau de bord SaaS</p>
+            <p class="body-02">Visualisation de données : tableaux de bord en glisser-déposer et graphiques interactifs sur Elasticsearch.</p>
+            <div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Elasticsearch</span></div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="competences">
+    <div class="grid">
+      <h2 class="section__head fluid-heading-06">Compétences</h2>
+      <div class="section__content skills">
+        <div class="skill-group"><h3 class="heading-03">Testing et qualité</h3><p class="body-01">Automatisation et CI/CD</p><div class="tags"><span class="tag">Playwright</span><span class="tag">Vitest</span><span class="tag">Jest</span><span class="tag">React Testing Library</span><span class="tag">Supertest</span></div></div>
+        <div class="skill-group"><h3 class="heading-03">Stack principale</h3><p class="body-01">Au quotidien</p><div class="tags"><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Node.js</span><span class="tag">NestJS</span><span class="tag">Express.js</span></div></div>
+        <div class="skill-group"><h3 class="heading-03">Outillage</h3><p class="body-01">DevOps, mobile et données</p><div class="tags"><span class="tag">GitLab CI/CD</span><span class="tag">Docker</span><span class="tag">Flutter</span><span class="tag">Spring Boot</span><span class="tag">PostgreSQL</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section contact" id="contact">
+    <div class="grid">
+      <h2 class="fluid-heading-06">Un projet ou une opportunité ? Parlons-en.</h2>
+      <div class="contact__actions">
+        <a class="btn btn--primary" href="#">Écrire un e-mail
+          <svg width="16" height="16" viewBox="0 0 32 32" fill="currentColor" aria-hidden="true"><path d="M28 6H4a2 2 0 00-2 2v16a2 2 0 002 2h24a2 2 0 002-2V8a2 2 0 00-2-2zm-2.2 2L16 14.78 6.2 8zM4 24V8.91l11.43 7.91a1 1 0 001.14 0L28 8.91V24z"/></svg>
+        </a>
+        <a class="btn btn--tertiary" href="#">LinkedIn</a>
+        <a class="btn btn--tertiary" href="#">GitHub</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="body-01"><div class="grid"><p>© 2026 Soulé Soumaré</p></div></footer>
+</body>
+</html>

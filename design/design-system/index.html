@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="g10">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design system · Portfolio Soulé Soumaré</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=IBM+Plex+Sans:wght@300;400;600&family=IBM+Plex+Serif:wght@300;400&display=swap">
+<link rel="stylesheet" href="board.css">
+</head>
+<body>
+
+<header class="shell">
+  <div class="grid">
+    <p class="shell__title">Design system du portfolio, basé sur Carbon v11</p>
+    <div class="shell__actions">
+      <button class="theme-toggle" type="button" data-toggle-theme>Afficher le thème g100</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="intro">
+    <div class="grid">
+      <h1>Design system</h1>
+      <p>La référence officielle du portfolio. Chaque couleur, taille, espacement et mouvement de l'interface vient d'ici. Les valeurs sont celles des paquets Carbon v11 (colors, themes, type, layout, motion) ; cette page est générée à partir du Sass de <code>src/styles</code>, elle ne peut donc pas s'en écarter.</p>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <div class="grid">
+      <header class="chapter__head"><h2>Principes</h2></header>
+      <div class="chapter__body rules">
+        <div><h3>Tokens uniquement</h3><p>Aucune couleur, taille ou durée écrite en dur dans un composant. On passe par token(), spacing(), type-style(), duration() et motion().</p></div>
+        <div><h3>Une seule couleur d'action</h3><p>Le bleu IBM (blue-60) signale ce qui est cliquable. Pas de dégradé, pas de halo, pas d'ombre décorative.</p></div>
+        <div><h3>Le serif raconte, le sans informe</h3><p>Plex Serif pour le nom et les titres de chapitre ; Plex Sans pour tout le reste ; Plex Mono seulement pour du code.</p></div>
+        <div><h3>Le mouvement sert le récit</h3><p>Expressive pour l'ouverture et les dévoilements au scroll, productive pour les retours d'action. Tout reste lisible sans animation.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <div class="grid">
+      <header class="chapter__head"><h2>Palette</h2><p>Les seules couleurs autorisées, extraites de la palette IBM. Les composants ne les utilisent jamais directement : ils passent par les tokens de thème.</p></header>
+      <div class="chapter__body swatches" data-palette></div>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <div class="grid">
+      <header class="chapter__head"><h2>Thèmes</h2><p>g10 est le thème par défaut. g100 est prêt pour un mode sombre : il suffit de poser data-theme="g100" sur la racine.</p></header>
+      <div class="chapter__body themes">
+        <div class="theme-panel" data-theme="g10"><h3>g10, clair</h3><div class="swatches" data-theme-tokens></div></div>
+        <div class="theme-panel" data-theme="g100"><h3>g100, sombre</h3><div class="swatches" data-theme-tokens></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <div class="grid">
+      <header class="chapter__head"><h2>Typographie</h2><p>Échelle Carbon. Les tokens fluid-* s'interpolent entre les breakpoints : redimensionnez la fenêtre pour voir la taille calculée évoluer.</p></header>
+      <div class="chapter__body specimens" data-type></div>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <div class="grid">
+      <header class="chapter__head"><h2>Espacement et grille</h2><p>Échelle de 2 à 160 px sur une base de 8 px. Grille 2x : 4 colonnes en mobile, 8 en tablette, 16 à partir de 1056 px, gouttière de 32 px, largeur maximale de 1584 px.</p></header>
+      <div class="chapter__body">
+        <div class="spacing-scale" data-spacing></div>
+        <div class="grid-demo" data-grid-demo style="margin-top: var(--cds-spacing-10)"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <div class="grid">
+      <header class="chapter__head"><h2>Mouvement</h2><p>Survolez une piste pour la jouer. Productive pour l'interface, expressive pour les moments de récit.</p></header>
+      <div class="chapter__body motion">
+        <div><h3>Courbes (durée moderate-02)</h3><div data-easings></div></div>
+        <div><h3>Durées (courbe standard productive)</h3><div data-durations></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="chapter">
+    <div class="grid">
+      <header class="chapter__head"><h2>Composants de base</h2><p>Bouton, tag, lien et champ, identiques dans les deux thèmes. Les composants propres au portfolio (pipeline, timeline, index des projets) seront construits avec ces briques.</p></header>
+      <div class="chapter__body components" data-components>
+        <div class="component-panel" data-theme="g10"></div>
+        <div class="component-panel" data-theme="g100"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<template id="component-set">
+  <h3>Thème</h3>
+  <div>
+    <h4>Boutons</h4>
+    <div class="row">
+      <a class="button--primary" href="#">Télécharger le CV
+        <svg width="16" height="16" viewBox="0 0 32 32" aria-hidden="true"><path d="M26 15l-1.41-1.41L17 21.17V2h-2v19.17l-7.59-7.58L6 15l10 10 10-10zM26 24v4H6v-4H4v4a2 2 0 002 2h20a2 2 0 002-2v-4z"/></svg>
+      </a>
+      <a class="button--tertiary" href="#">Me contacter</a>
+    </div>
+  </div>
+  <div>
+    <h4>Tags</h4>
+    <ul class="tags"><li class="tag">React</li><li class="tag">TypeScript</li><li class="tag">Playwright</li></ul>
+  </div>
+  <div>
+    <h4>Lien</h4>
+    <p>Voir le projet sur <a class="link" href="#">GitHub</a>.</p>
+  </div>
+  <div>
+    <h4>Champs</h4>
+    <label class="field-label">E-mail<input class="field" type="email" placeholder="nom@exemple.fr"></label>
+    <label class="field-label" style="margin-top: var(--cds-spacing-05)">Message<textarea class="textarea" aria-invalid="true"></textarea></label>
+    <p class="field-error">Le message doit contenir au moins 10 caractères.</p>
+  </div>
+</template>
+
+<script>
+(() => {
+  // Reads the custom properties declared in the top-level rules of board.css.
+  const sheet = [...document.styleSheets].find((s) => s.href && s.href.endsWith('board.css'));
+  const declared = (selectorTest) => {
+    const props = [];
+    for (const rule of sheet.cssRules) {
+      if (rule instanceof CSSStyleRule && selectorTest(rule.selectorText)) {
+        for (const p of rule.style) if (p.startsWith('--')) props.push([p, rule.style.getPropertyValue(p).trim()]);
+      }
+    }
+    return props;
+  };
+  const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+  const swatch = (name, value, chipColor) => {
+    const s = el('div', 'swatch');
+    const chip = el('div', 'swatch__chip'); chip.style.backgroundColor = chipColor;
+    const meta = el('div', 'swatch__meta');
+    meta.append(el('span', 'swatch__name', name), el('span', 'swatch__value', value));
+    s.append(chip, meta);
+    return s;
+  };
+
+  // Palette
+  const palette = document.querySelector('[data-palette]');
+  declared((s) => s === ':root').filter(([p]) => p.startsWith('--palette-'))
+    .forEach(([p, v]) => palette.append(swatch(p.replace('--palette-', ''), v, `var(${p})`)));
+
+  // Themes: semantic tokens are the ones redefined by the g100 theme.
+  const themeTokens = declared((s) => s.includes(`[data-theme="g100"]`) || s.includes(`[data-theme='g100']`)).map(([p]) => p);
+  document.querySelectorAll('[data-theme-tokens]').forEach((box) => {
+    const scope = box.closest('[data-theme]');
+    themeTokens.forEach((p) => box.append(swatch(p.replace('--cds-', ''), getComputedStyle(scope).getPropertyValue(p).trim(), `var(${p})`)));
+  });
+
+  // Typography
+  const families = { 'fluid-display-04': 'serif', 'fluid-heading-05': 'serif', 'code-01': 'mono' };
+  const samples = { 'fluid-display-04': 'Soulé Soumaré', 'fluid-heading-05': 'Parcours', 'code-01': 'npx playwright test' };
+  const typeBox = document.querySelector('[data-type]');
+  declared((s) => s === ':root').map(([p]) => p).filter((p) => p.endsWith('-font-size'))
+    .map((p) => p.replace('--cds-', '').replace('-font-size', ''))
+    .reverse()
+    .forEach((name) => {
+      const row = el('div', 'specimen');
+      const meta = el('div', 'specimen__meta');
+      const value = el('span', 'specimen__value');
+      const family = families[name] || 'sans';
+      meta.append(el('span', 'specimen__name', name), value);
+      const sample = el('p', 'specimen__sample', samples[name] || 'Des interfaces fiables, testées de bout en bout.');
+      ['font-size', 'font-weight', 'line-height', 'letter-spacing'].forEach((prop) => sample.style.setProperty(prop, `var(--cds-${name}-${prop})`));
+      sample.style.fontFamily = `var(--cds-font-${family})`;
+      row.append(meta, sample);
+      typeBox.append(row);
+      const refresh = () => { const cs = getComputedStyle(sample); value.textContent = `${family}, ${Math.round(parseFloat(cs.fontSize))}px / ${cs.fontWeight}`; };
+      refresh(); addEventListener('resize', refresh);
+    });
+
+  // Spacing and grid
+  const spacingBox = document.querySelector('[data-spacing]');
+  declared((s) => s === ':root').filter(([p]) => p.startsWith('--cds-spacing-')).forEach(([p, v]) => {
+    const row = el('div', 'spacing-row');
+    const bar = el('i'); bar.style.inlineSize = `var(${p})`;
+    row.append(el('span', null, p.replace('--cds-', '')), el('span', null, `${v} · ${parseFloat(v) * 16}px`), bar);
+    spacingBox.append(row);
+  });
+  const gridDemo = document.querySelector('[data-grid-demo]');
+  for (let i = 0; i < 16; i++) gridDemo.append(el('span'));
+
+  // Motion
+  const track = (label, ease, duration) => {
+    const demo = el('div', 'motion-demo'); demo.tabIndex = 0;
+    const t = el('div', 'motion-track'); const dot = el('span', 'motion-track__dot');
+    t.style.setProperty('--demo-ease', ease); t.style.setProperty('--demo-duration', duration);
+    t.append(dot, el('span', 'motion-track__label', label));
+    demo.append(t);
+    return demo;
+  };
+  const motionProps = declared((s) => s === ':root');
+  const easings = document.querySelector('[data-easings]');
+  motionProps.filter(([p]) => p.startsWith('--cds-ease-')).forEach(([p]) => easings.append(track(p.replace('--cds-ease-', ''), `var(${p})`, 'var(--cds-duration-moderate-02)')));
+  const durations = document.querySelector('[data-durations]');
+  motionProps.filter(([p]) => p.startsWith('--cds-duration-')).forEach(([p, v]) => durations.append(track(`${p.replace('--cds-duration-', '')}, ${v}`, 'var(--cds-ease-standard-productive)', `var(${p})`)));
+
+  // Components: the same set rendered in each theme
+  const tpl = document.getElementById('component-set');
+  document.querySelectorAll('[data-components] .component-panel').forEach((panel) => {
+    panel.append(tpl.content.cloneNode(true));
+    panel.querySelector('h3').textContent = `Thème ${panel.dataset.theme}`;
+  });
+
+  // Page theme toggle
+  const toggle = document.querySelector('[data-toggle-theme]');
+  toggle.addEventListener('click', () => {
+    const next = document.documentElement.dataset.theme === 'g10' ? 'g100' : 'g10';
+    document.documentElement.dataset.theme = next;
+    toggle.textContent = `Afficher le thème ${next === 'g10' ? 'g100' : 'g10'}`;
+  });
+})();
+</script>
+</body>
+</html>

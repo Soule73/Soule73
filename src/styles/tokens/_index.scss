@@ -1,0 +1,9 @@
+// Entry point for the design system tokens.
+// Usage in a Sass module: @use 'tokens' as *; (load path: src/styles)
+
+@forward 'palette';
+@forward 'themes';
+@forward 'spacing';
+@forward 'layout';
+@forward 'motion';
+@forward 'typography';

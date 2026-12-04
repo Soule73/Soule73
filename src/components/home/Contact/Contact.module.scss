@@ -1,0 +1,44 @@
+@use 'tokens' as *;
+@use 'components' as *;
+
+.layout {
+  display: grid;
+  row-gap: spacing('09');
+
+  @include breakpoint-up('lg') {
+    grid-template-columns: repeat(16, minmax(0, 1fr));
+    column-gap: $grid-gutter;
+  }
+}
+
+.text {
+  @include breakpoint-up('lg') {
+    grid-column: 1 / 7;
+  }
+
+  p {
+    max-inline-size: 40ch;
+    margin: 0 0 spacing('07');
+    color: token('text-secondary');
+  }
+}
+
+.links {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    padding-block: spacing('03');
+  }
+
+  a {
+    @include link;
+  }
+}
+
+.form {
+  @include breakpoint-up('lg') {
+    grid-column: 9 / -1;
+  }
+}

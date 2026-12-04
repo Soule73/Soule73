@@ -1,0 +1,174 @@
+// The CV as one A4 sheet, single column so applicant tracking systems read it
+// in order. On screen it is shown as a page; printed, it is the page.
+// The sheet always uses the g10 theme: it is paper, whatever the site theme.
+
+@use 'tokens' as *;
+
+$sheet-width: 210mm;
+$sheet-height: 297mm;
+
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+.sheet {
+  display: flex;
+  flex-direction: column;
+  gap: spacing('05');
+  padding: spacing('07') spacing('06');
+  background-color: token('layer-01');
+  color: token('text-primary');
+  @include font-family('sans');
+  @include type-style('body-compact-01');
+
+  // Shown at its real size once the viewport is wide enough for it.
+  @include breakpoint-up('lg') {
+    inline-size: $sheet-width;
+    min-block-size: $sheet-height;
+    margin-inline: auto;
+    padding: spacing('07') spacing('09');
+    border: 1px solid token('border-subtle-01');
+  }
+
+  @include print {
+    inline-size: $sheet-width;
+    block-size: $sheet-height;
+    margin: 0;
+    padding: spacing('07') spacing('09');
+    border: 0;
+    overflow: hidden;
+    print-color-adjust: exact;
+  }
+}
+
+// ── Header ─────────────────────────────────────────────
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: spacing('06');
+}
+
+.name {
+  margin: 0 0 spacing('02');
+  @include font-family('serif');
+  @include type-style('heading-05');
+}
+
+.title {
+  margin: 0 0 spacing('04');
+  color: token('text-secondary');
+  @include type-style('body-compact-02');
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: token('text-secondary');
+  @include type-style('label-01');
+
+  a {
+    color: token('link-primary');
+    text-decoration: none;
+  }
+}
+
+// Visible separator, kept as text so parsers see distinct values.
+.separator {
+  padding-inline: spacing('03');
+  color: token('border-strong-01');
+}
+
+.photo {
+  flex: none;
+  inline-size: spacing('11');
+  block-size: spacing('11');
+  object-fit: cover;
+  object-position: top;
+  background-color: token('layer-02');
+}
+
+// ── Sections ───────────────────────────────────────────
+.section {
+  padding-block-start: spacing('03');
+  border-block-start: 1px solid token('border-subtle-01');
+}
+
+.sectionTitle {
+  margin: 0 0 spacing('03');
+  @include font-family('serif');
+  @include type-style('heading-03');
+}
+
+.text {
+  margin: 0;
+}
+
+.entries {
+  display: grid;
+  gap: spacing('04');
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entry {
+  break-inside: avoid;
+}
+
+.entryHead {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: spacing('05');
+}
+
+.entryTitle {
+  margin: 0;
+  @include type-style('heading-compact-01');
+}
+
+.period {
+  flex: none;
+  color: token('text-secondary');
+  @include type-style('label-01');
+}
+
+.place {
+  margin: spacing('01') 0 0;
+  color: token('text-secondary');
+}
+
+.bullets {
+  margin: spacing('02') 0 0;
+  padding-inline-start: spacing('05');
+
+  li + li {
+    margin-block-start: spacing('01');
+  }
+}
+
+// Label / value rows (skills, languages, qualities).
+.rows {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: spacing('02') spacing('05');
+  margin: 0;
+
+  // Each row wraps its pair for valid markup; the grid lays out the pair.
+  > div {
+    display: contents;
+  }
+
+  dt {
+    color: token('text-secondary');
+  }
+
+  dd {
+    margin: 0;
+  }
+}

@@ -1,0 +1,9 @@
+@use 'components' as *;
+
+.primary {
+  @include button-primary;
+}
+
+.tertiary {
+  @include button-tertiary;
+}

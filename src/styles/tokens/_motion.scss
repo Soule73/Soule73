@@ -1,0 +1,58 @@
+// Carbon motion (@carbon/motion v11.58).
+// productive: UI feedback (hover, focus, toggles).
+// expressive: storytelling moments (opening sequence, scroll reveals).
+
+@use 'sass:map';
+
+$easings: (
+  'standard': (
+    'productive': cubic-bezier(0.2, 0, 0.38, 0.9),
+    'expressive': cubic-bezier(0.4, 0.14, 0.3, 1),
+  ),
+  'entrance': (
+    'productive': cubic-bezier(0, 0, 0.38, 0.9),
+    'expressive': cubic-bezier(0, 0, 0.3, 1),
+  ),
+  'exit': (
+    'productive': cubic-bezier(0.2, 0, 1, 0.9),
+    'expressive': cubic-bezier(0.4, 0.14, 1, 1),
+  ),
+);
+
+$durations: (
+  'fast-01': 70ms,
+  'fast-02': 110ms,
+  'moderate-01': 150ms,
+  'moderate-02': 240ms,
+  'slow-01': 400ms,
+  'slow-02': 700ms,
+);
+
+@function motion($curve, $mode: 'productive') {
+  @return var(--cds-ease-#{$curve}-#{$mode});
+}
+
+@function duration($name) {
+  @if not map.has-key($durations, $name) {
+    @error "Unknown duration `#{$name}`.";
+  }
+  @return var(--cds-duration-#{$name});
+}
+
+@mixin motion-properties {
+  @each $curve, $modes in $easings {
+    @each $mode, $value in $modes {
+      --cds-ease-#{$curve}-#{$mode}: #{$value};
+    }
+  }
+  @each $name, $value in $durations {
+    --cds-duration-#{$name}: #{$value};
+  }
+}
+
+// Wraps the static fallback used when the user prefers reduced motion.
+@mixin reduced-motion {
+  @media (prefers-reduced-motion: reduce) {
+    @content;
+  }
+}

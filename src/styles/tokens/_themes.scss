@@ -1,0 +1,94 @@
+// Semantic tokens of the Carbon g10 (light, default) and g100 (dark) themes.
+// Values taken from @carbon/themes v11.87 (scss/generated/_themes.scss,
+// _button-tokens.scss, _tag-tokens.scss). Components only use these names,
+// exposed as `--cds-<token>` CSS custom properties.
+
+@use 'sass:map';
+@use 'palette' as *;
+
+$theme-g10: (
+  'background': color('gray-10'),
+  'background-hover': rgba(141, 141, 141, 0.12),
+  'layer-01': color('white'),
+  'layer-02': color('gray-10'),
+  'layer-hover-01': color('gray-10-hover'),
+  'field-01': color('white'),
+  'border-subtle-00': color('gray-30'),
+  'border-subtle-01': color('gray-20'),
+  'border-strong-01': color('gray-50'),
+  'border-interactive': color('blue-60'),
+  'text-primary': color('gray-100'),
+  'text-secondary': color('gray-70'),
+  'text-helper': color('gray-60'),
+  'text-placeholder': rgba(22, 22, 22, 0.4),
+  'text-on-color': color('white'),
+  'text-error': color('red-60'),
+  'link-primary': color('blue-60'),
+  'link-primary-hover': color('blue-70'),
+  'icon-primary': color('gray-100'),
+  'support-success': color('green-50'),
+  'support-error': color('red-60'),
+  'focus': color('blue-60'),
+  'overlay': rgba(0, 0, 0, 0.6),
+  'skeleton-background': color('gray-10-hover'),
+  'button-primary': color('blue-60'),
+  'button-primary-hover': color('blue-60-hover'),
+  'button-primary-active': color('blue-80'),
+  'button-tertiary': color('blue-60'),
+  'button-tertiary-hover': color('blue-60-hover'),
+  'button-tertiary-active': color('blue-80'),
+  'tag-background-gray': color('gray-20'),
+  'tag-color-gray': color('gray-100'),
+  'tag-hover-gray': color('gray-20-hover'),
+);
+
+$theme-g100: (
+  'background': color('gray-100'),
+  'background-hover': rgba(141, 141, 141, 0.16),
+  'layer-01': color('gray-90'),
+  'layer-02': color('gray-80'),
+  'layer-hover-01': color('gray-90-hover'),
+  'field-01': color('gray-90'),
+  'border-subtle-00': color('gray-80'),
+  'border-subtle-01': color('gray-70'),
+  'border-strong-01': color('gray-60'),
+  'border-interactive': color('blue-50'),
+  'text-primary': color('gray-10'),
+  'text-secondary': color('gray-30'),
+  'text-helper': color('gray-40'),
+  'text-placeholder': rgba(244, 244, 244, 0.4),
+  'text-on-color': color('white'),
+  'text-error': #ff8389,
+  'link-primary': color('blue-40'),
+  'link-primary-hover': #a6c8ff,
+  'icon-primary': color('gray-10'),
+  'support-success': color('green-40'),
+  'support-error': color('red-50'),
+  'focus': color('white'),
+  'overlay': rgba(0, 0, 0, 0.6),
+  'skeleton-background': color('gray-100-hover'),
+  'button-primary': color('blue-60'),
+  'button-primary-hover': color('blue-60-hover'),
+  'button-primary-active': color('blue-80'),
+  'button-tertiary': color('white'),
+  'button-tertiary-hover': color('gray-10'),
+  'button-tertiary-active': color('gray-30'),
+  'tag-background-gray': color('gray-70'),
+  'tag-color-gray': color('gray-10'),
+  'tag-hover-gray': #636363,
+);
+
+// Emits a theme's CSS custom properties.
+@mixin theme($theme) {
+  @each $token, $value in $theme {
+    --cds-#{$token}: #{$value};
+  }
+}
+
+// Reference to a semantic token, for use in Sass stylesheets.
+@function token($name) {
+  @if not map.has-key($theme-g10, $name) {
+    @error "Unknown semantic token `#{$name}`.";
+  }
+  @return var(--cds-#{$name});
+}

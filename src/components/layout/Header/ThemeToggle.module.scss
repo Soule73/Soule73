@@ -1,0 +1,30 @@
+// Carbon header action: 48px square icon button.
+
+@use 'tokens' as *;
+
+.toggle {
+  display: grid;
+  place-items: center;
+  flex: none;
+  inline-size: $header-height;
+  block-size: $header-height;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: token('icon-primary');
+  cursor: pointer;
+  transition: background-color duration('fast-02') motion('standard', 'productive');
+
+  &:hover {
+    background-color: token('layer-hover-01');
+  }
+
+  &:focus-visible {
+    outline: 2px solid token('focus');
+    outline-offset: -2px;
+  }
+
+  svg {
+    fill: currentColor;
+  }
+}
